@@ -617,5 +617,19 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+  
+  <url>
+    <loc>https://loanstudio.com.au/blog/construction-loan-preparation-what-you-need-before-applying</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://loanstudio.com.au/blog/using-home-equity-for-renovations-how-much-can-you-borrow</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
  
 </urlset>
