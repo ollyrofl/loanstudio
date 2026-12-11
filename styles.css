@@ -2469,6 +2469,9 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:mt-0 {
+      margin-top: 0;
+    }
     .md\:top-auto {
       top: auto;
     }
@@ -2595,6 +2598,9 @@
     }
     .md\:pl-0 {
       padding-left: 0px;
+    }
+    .md\:pl-12 {
+      padding-left: calc(var(--spacing) * 12);
     }
     .md\:pl-16 {
       padding-left: calc(var(--spacing) * 16);
