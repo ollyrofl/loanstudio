@@ -157,7 +157,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
   <section class="bg-[#0F2E2E] pt-44 pr-6 pb-24 pl-6 relative overflow-hidden md:px-12">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#cddf5e]/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#e04e08]/10 rounded-full blur-3xl pointer-events-none translate-x-1/3 translate-y-1/3"></div>
-    <div class="max-w-7xl mx-auto relative z-10">
+    <!-- <div class="max-w-7xl mx-auto relative z-10">
       <div class="flex items-center gap-2 mb-6">
         <a href="/services" class="text-white hover:text-[#cddf5e] text-sm font-sans transition-colors">Services</a>
         <iconify-icon icon="solar:alt-arrow-right-linear" class="text-gray-500" width="14"></iconify-icon>
@@ -174,6 +174,65 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           <a href="tel:1300978051" class="inline-flex items-center gap-2 border border-white/20 hover:border-[#cddf5e] text-white hover:text-[#cddf5e] font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
             <iconify-icon icon="solar:phone-linear" width="16"></iconify-icon> 1300 978 051
           </a>
+        </div>
+      </div>
+    </div> -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 z-10 w-full max-w-7xl mr-auto ml-auto relative items-center">
+      <div class="animate-fade-in-up space-y-8">
+        <div class="space-y-2">
+          <!-- <h2 class="leading-tight md:text-7xl text-5xl font-semibold text-[#cddf5e] tracking-tight font-sans">
+    Loan Studio
+  </h2> -->
+  <span class="uppercase text-sm font-bold text-[#cddf5e] tracking-[0.2em] font-sans block mb-4">Next Home Buyers</span>
+  <h1 class="md:text-6xl text-4xl text-white font-sans font-semibold tracking-tight mb-6 leading-[1.1]">Your next move, made simpler.</h1>
+  <p class="text-white text-xl font-sans font-light leading-relaxed mb-10 max-w-2xl">Buying your next home is an exciting but daunting process. It can be difficult figuring out how much you should spend and what type of property will suit your current needs. We're here to make it easier.</p>
+  <div class="flex flex-wrap gap-4">
+    <a href="/contact" class="inline-flex items-center gap-2 bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
+      Get started <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+    </a>
+    <a href="tel:1300978051" class="inline-flex items-center gap-2 border border-white/20 hover:border-[#cddf5e] text-white hover:text-[#cddf5e] font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
+      <iconify-icon icon="solar:phone-linear" width="16"></iconify-icon> 1300 978 051
+    </a>
+        </div>
+      </div>
+      <!-- Hero Contact Form -->
+      <div class="lg:flex items-center pl-12">
+        <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 w-full shadow-2xl">
+          <p class="text-white/60 text-sm font-sans uppercase tracking-widest mb-1">Call us</p>
+          <a href="tel:1300978051" class="text-[#cddf5e] text-3xl font-bold font-sans mb-5 block hover:text-white transition-colors">1300 978 051</a>
+          <div class="border-t border-white/10 mb-5"></div>
+          <p class="text-white font-sans font-medium mb-4">Meet with an expert about</p>
+          <form class="space-y-3" data-ajax="true" data-success-url="/thank-you/" method="POST" name="hero-contact">
+            <input type="hidden" name="form-name" value="hero-contact">
+            <select name="service" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#cddf5e]/60 transition-colors appearance-none cursor-pointer">
+              <option value="home-loans" class="bg-[#0F2E2E]">Home Loans</option>
+              <option value="first-home" class="bg-[#0F2E2E]">First Home Buyers</option>
+              <option value="refinancing" class="bg-[#0F2E2E]">Refinancing</option>
+              <option value="investment" class="bg-[#0F2E2E]">Investment Loans</option>
+              <option value="construction" class="bg-[#0F2E2E]">Construction Loans</option>
+              <option value="asset-finance" class="bg-[#0F2E2E]">Asset Finance</option>
+            </select>
+            <div class="flex gap-3">
+              <input type="text" name="name" placeholder="Full name" required="" class="flex-1 min-w-0 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 font-sans text-sm focus:outline-none focus:border-[#cddf5e]/60 transition-colors">
+              <select name="state" required="" style="width: 8rem; flex: 0 0 8rem;" class="w-32 shrink-0 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white font-sans text-sm focus:outline-none focus:border-[#cddf5e]/60 transition-colors appearance-none cursor-pointer">
+                <option value="" disabled="" selected="" class="bg-[#0F2E2E]">State</option>
+                <option class="bg-[#0F2E2E]">ACT</option>
+                <option class="bg-[#0F2E2E]">NSW</option>
+                <option class="bg-[#0F2E2E]">NT</option>
+                <option class="bg-[#0F2E2E]">QLD</option>
+                <option class="bg-[#0F2E2E]">SA</option>
+                <option class="bg-[#0F2E2E]">TAS</option>
+                <option class="bg-[#0F2E2E]">VIC</option>
+                <option class="bg-[#0F2E2E]">WA</option>
+              </select>
+            </div>
+            <input type="email" name="email" placeholder="Email" required="" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 font-sans text-sm focus:outline-none focus:border-[#cddf5e]/60 transition-colors">
+            <div class="flex gap-3">
+              <input type="tel" name="phone" placeholder="Phone" required="" class="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 font-sans text-sm focus:outline-none focus:border-[#cddf5e]/60 transition-colors">
+              <button type="submit" style="width: 8rem; flex: 0 0 8rem;" class="w-32 shrink-0 bg-[#cddf5e] hover:bg-white text-[#0F2E2E] font-semibold font-sans rounded-xl px-5 py-3 text-sm transition-colors whitespace-nowrap">Contact us</button>
+            </div>
+            <input type="text" name="how-did-you-find-us" placeholder="How did you find us? (optional)" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 font-sans text-sm focus:outline-none focus:border-[#cddf5e]/60 transition-colors">
+          </form>
         </div>
       </div>
     </div>
@@ -636,6 +695,5 @@ const SEARCH_INDEX = [
 })();
 </script>
 <script src="/forms.js"></script>
-<script src="/construction-popup.js"></script>
 </body>
 </html>
