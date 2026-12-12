@@ -1,4 +1,4 @@
-const CACHE_VERSION = "loan-studio-notes-v2026-10-10-1";
+const CACHE_VERSION = "loan-studio-notes-v2026-12-12-1";
 const APP_SHELL = [
   "./",
   "./index.html",

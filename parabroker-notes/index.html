@@ -1837,29 +1837,45 @@
       box-shadow: 0 1px 5px rgba(15, 46, 46, 0.12);
     }
 
-    .property-purpose-controls {
+    .security-options-row {
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .property-purpose-controls .mini-choice {
+    .security-options-row .mini-choice {
       min-height: 38px;
+      align-self: center;
     }
 
-    .property-purpose-controls .fhog-choice {
-      margin-left: 56px;
-    }
-
-    @media (max-width: 760px) {
-      .property-purpose-controls .fhog-choice {
-        margin-left: 0;
-      }
-    }
-
-    .property-purpose-controls .inline-detail {
+    .security-options-row .inline-detail {
       max-width: 220px;
+    }
+
+    .loan-summary-lmi .choice {
+      display: inline-flex;
+      width: auto;
+      margin: 6px 8px 0 0;
+    }
+
+    .loan-summary-lmi .choice.is-hidden {
+      display: none;
+    }
+
+    .loan-summary-cell .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .loan-summary-grid + .loan-summary-grid {
+      margin-top: 10px;
+    }
+
+    @media (min-width: 761px) {
+      .loan-summary-grid.has-guarantee .loan-summary-cell.loan-summary-postcap {
+        grid-column: 2;
+      }
     }
 
     .security-card-grid .compact-money-field {
@@ -2012,6 +2028,8 @@
     .repeater-actions {
       display: flex;
       justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-top: 2px;
     }
 
@@ -4060,7 +4078,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       },
       {
         id: "builder",
-        title: "Builder",
+        title: "Build",
         note: "Builder selection, contract, deposits, site start and valuation.",
         nestedUnder: "security",
         showWhen: { type: "buildLoan" },
@@ -4545,17 +4563,128 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       return security.address || `Security ${index + 1}`;
     }
 
+    // The securities that make up a loan's primary value: its linked non-guarantor properties,
+    // otherwise the first non-guarantor property.
+    function primarySecurityIndexes(loan) {
+      const own = [...(loan.securityIds || []), ...(loan.securityLinks || []).map((link) => Number(String(link).split(":")[0]))];
+      const linked = [...new Set(own)].filter((index) => state.securities?.[index] && !state.securities[index].guarantor);
+      if (linked.length) return linked;
+      if (!loanHasLinkedSecurity(loan) && (state.loans || []).length > 1) return [];
+      const first = (state.securities || []).findIndex((security) => !security.guarantor);
+      return first === -1 ? [] : [first];
+    }
+
+    // The one security the loan's Primary field can write back to. Null when the value is a sum
+    // of several properties or only part of one (just the land or just the build).
+    function editablePrimaryIndex(loan) {
+      const indexes = primarySecurityIndexes(loan);
+      if (indexes.length !== 1) return null;
+      const partOnly = (loan.securityLinks || []).some((link) => Number(String(link).split(":")[0]) === indexes[0]);
+      return partOnly ? null : indexes[0];
+    }
+
+    function primarySecurityValue(loan) {
+      const linked = ownSecurityValue(loan);
+      if (linked) return linked;
+      const [first] = primarySecurityIndexes(loan);
+      return parseCurrencyNumber(state.securities?.[first]?.value);
+    }
+
+    // Total security value: primary plus the guarantee limit. LVR is worked out on this.
     function linkedSecurityValue(loan) {
+      const primary = primarySecurityValue(loan);
+      if (!primary) return 0;
+      return primary + (hasGuarantorSecurity() ? parseCurrencyNumber(loan.guaranteeLimit) : 0);
+    }
+
+    function primaryValueText(loan) {
+      const primary = primarySecurityValue(loan);
+      if (primary) return normalizeCurrencyValue(String(primary));
+      // Older notes can have a value typed on the loan only.
+      return primarySecurityIndexes(loan).length || hasGuarantorSecurity() ? "" : loan.loanSecurityValue || "";
+    }
+
+    function primarySecurityNote(loan) {
+      const indexes = primarySecurityIndexes(loan);
+      if (indexes.length > 1) return `Total of ${indexes.length} properties - edit in Security`;
+      const security = state.securities?.[indexes[0]];
+      if (!security || !securityHasType(security, "land") || !securityHasType(security, "construction")) return "";
+      const part = (component, name) => {
+        const value = securityComponentValue(security, component);
+        return value ? `${name} ${normalizeCurrencyValue(String(value))}` : name;
+      };
+      return `${part("land", "Land")} + ${part("build", "Build")}`;
+    }
+
+    function guaranteePrintValue(loan) {
+      if (!hasGuarantorSecurity() || !loan.guaranteeLimit) return "";
+      const properties = state.securities
+        .map((security, index) => security.guarantor ? securityLabel(index) : "")
+        .filter(Boolean)
+        .join(", ");
+      return `${loan.guaranteeLimit} secured by ${properties}`;
+    }
+
+    function mirrorPrimaryValue(event) {
+      const input = event.target.closest?.("[data-primary-value]");
+      if (!input || input.readOnly) return;
+      const loan = state.loans?.[Number(input.dataset.primaryValue)];
+      const index = loan ? editablePrimaryIndex(loan) : null;
+      const source = index === null ? null : document.getElementById(`securityValue${index}`);
+      if (source) source.value = input.value;
+    }
+    document.addEventListener("input", mirrorPrimaryValue, true);
+    document.addEventListener("change", mirrorPrimaryValue, true);
+
+    function loanSecurityValueLines(loan) {
+      if (!hasGuarantorSecurity()) return [["Security Value", loan.loanSecurityValue]];
+      return [
+        ["Primary Security Value", primaryValueText(loan)],
+        ["Guarantee Limit", guaranteePrintValue(loan)],
+        ["Total Security Value", loan.loanSecurityValue]
+      ];
+    }
+
+    function guaranteeReady(loan) {
+      return Boolean(primarySecurityValue(loan) && parseCurrencyNumber(loan.loanAmount));
+    }
+
+    function setGuaranteeTo80(loanIndex) {
+      const loan = state.loans[loanIndex];
+      if (!loan || !guaranteeReady(loan)) return;
+      const base = primarySecurityValue(loan);
+      const amount = parseCurrencyNumber(loan.loanAmount);
+      const needed = Math.max(0, Math.ceil(amount / 0.8 - base));
+      if (!needed) showToast("LVR is already 80% or under without a guarantee.");
+      // At 80% there is no LMI, so take any capitalised LMI back out of the splits first.
+      const lmi = capitalisedLmiAmount(loan);
+      if (lmi && loan.splits?.length) {
+        loan.splits[0].amount = normalizeCurrencyValue(String(Math.max(0, parseCurrencyNumber(loan.splits[0].amount) - lmi)));
+      }
+      loan.lmi = loan.depositScheme ? loan.lmi : "";
+      loan.guaranteeLimit = needed ? normalizeCurrencyValue(String(needed)) : "";
+      loan.loanSecurityValue = normalizeCurrencyValue(String(base + needed));
+      loan.baseLvr = "";
+      loan._baseLvrAuto = true;
+      state.loans[loanIndex] = calculateLoanLvr(loan);
+      syncPrimaryLoanState();
+      render();
+      saveDraft();
+    }
+
+    function ownSecurityValue(loan) {
       const wholeSecurityIds = new Set(loan.securityIds || []);
       const componentLinks = Array.isArray(loan.securityLinks) ? loan.securityLinks : [];
       const wholeTotal = Array.from(wholeSecurityIds).reduce((total, securityIndex) => {
-        return total + parseCurrencyNumber(state.securities?.[securityIndex]?.value);
+        const security = state.securities?.[securityIndex];
+        return security?.guarantor ? total : total + parseCurrencyNumber(security?.value);
       }, 0);
       const componentTotal = componentLinks.reduce((total, link) => {
         const [securityIndexRaw, component] = String(link).split(":");
         const securityIndex = Number(securityIndexRaw);
         if (wholeSecurityIds.has(securityIndex)) return total;
-        return total + securityComponentValue(state.securities?.[securityIndex], component);
+        const security = state.securities?.[securityIndex];
+        return security?.guarantor ? total : total + securityComponentValue(security, component);
       }, 0);
       return wholeTotal + componentTotal;
     }
@@ -4594,6 +4723,14 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       state.loans = state.loans.map((loan, index) => {
         const isEditingSecurityValue = activeId === `loan${index}SecurityValue`;
         const linkedValue = linkedSecurityValue(loan);
+        if (!linkedValue && /^(securityValue\d+|loan\d+PrimaryValue)$/.test(activeId) && primarySecurityIndexes(loan).length) {
+          // Also drop the old single-value fields, or they refill the loan straight after.
+          if (index === 0) {
+            state.loanSecurityValue = "";
+            state.securityValue = "";
+          }
+          return normalizeLoan({ ...loan, loanSecurityValue: "", baseLvr: "", postCapLvr: "" });
+        }
         if (!isEditingSecurityValue && linkedValue > 0) {
           return calculateLoanLvr(normalizeLoan({
             ...loan,
@@ -4631,7 +4768,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     }
 
     function syncSecurityValueFromNestedFields(activeId = document.activeElement?.id || "") {
-      const isManualSecurityEdit = activeId === "securityValue" || /^securityValue\d+$/.test(activeId) || /^loan\d+SecurityValue$/.test(activeId);
+      const isManualSecurityEdit = activeId === "securityValue" || /^securityValue\d+$/.test(activeId) || /^loan\d+(SecurityValue|PrimaryValue)$/.test(activeId);
       const isComponentEdit = ["landPrice", "absorbLandValue", "builderContractAmount"].includes(activeId) || Boolean(document.activeElement?.dataset?.securityComponentKey);
       if (isManualSecurityEdit) state.securityValueOverridden = true;
       if (isComponentEdit) state.securityValueOverridden = false;
@@ -4813,6 +4950,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         expectedDate: "",
         conveyancer: "",
         settlementTimelines: "",
+        guarantor: false,
         land: blankLandComponent(),
         build: blankBuildComponent(),
         ...overrides
@@ -4838,6 +4976,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         pricingStatus: "To be completed",
         pricingNotes: "",
         loanNote: "",
+        guaranteeLimit: "",
         approvalRequested: "Formal",
         preApproval: false,
         approvalSubjectTo: "",
@@ -4847,6 +4986,15 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         splits: [blankSplit()],
         ...overrides
       };
+    }
+
+    function hasGuarantorSecurity() {
+      return (state.securities || []).some((security) => security.guarantor);
+    }
+
+    // Guarantor details are kept while the toggle is off, but left out of the notes.
+    function namedGuarantors() {
+      return hasGuarantorSecurity() ? (state.guarantors || []).filter((guarantor) => guarantor.name) : [];
     }
 
     function blankSplit(overrides = {}) {
@@ -4875,6 +5023,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         postCapLvr: normalizePercent(loan.postCapLvr || ""),
         lmi: normalizeCurrencyValue(loan.lmi || ""),
         lmiCapitalised: loan.lmiCapitalised !== false,
+        guaranteeLimit: normalizeCurrencyValue(loan.guaranteeLimit || ""),
         interestRate: normalizePercent(loan.interestRate || ""),
         pricingStatus: loan.pricingStatus === "Needs to be done" ? "To be completed" : (loan.pricingStatus || "To be completed"),
         approvalRequested: loan.preApproval ? "Pre-Approval" : (loan.approvalRequested || "Formal"),
@@ -4920,6 +5069,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         propertyPurpose,
         transactionType,
         boarder: propertyPurpose === "Owner Occupied" && Boolean(security.boarder),
+        guarantor: Boolean(security.guarantor),
         weeklyIncome: normalizeCurrencyValue(security.weeklyIncome || ""),
         investmentExpense: normalizeCurrencyValue(security.investmentExpense || ""),
         valuation: security.valuation || "",
@@ -5171,7 +5321,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     function syncLoanAmountWithSplits(loan, activeId = "", activeEventType = "") {
       const capitalisedLmi = capitalisedLmiAmount(loan);
       const activeIsLoanAmount = /^loan\d+Amount$/.test(activeId);
-      const activeIsLmi = /^loan\d+(Lmi|LmiCapitalised|DepositScheme)$/.test(activeId);
+      const activeIsLmi = /^loan\d+(Lmi|LmiCapitalised|DepositScheme|GuaranteeLimit|PrimaryValue)$/.test(activeId);
       if (activeIsLoanAmount || activeIsLmi) {
         // LMI keeps re-deriving from the base loan on every keystroke, so it stays consistent
         // with the later passes that read the base loan back off the splits.
@@ -5375,6 +5525,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         state.securityPreApproval = "";
         syncPrimaryLoanState();
       }
+      if (!Array.isArray(state.guarantors)) state.guarantors = [];
       if (!Array.isArray(state.clients) || !state.clients.length) {
         state.clients = [{ name: "", income: "" }];
       }
@@ -5569,9 +5720,17 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           saveDraft();
         });
       });
-      document.querySelectorAll("[data-security-key='contract'], [data-security-key='valuation'], [data-security-key='propertyPurpose'], [data-security-key='transactionType'], [data-security-key='boarder']").forEach((control) => {
+      document.querySelectorAll("[data-security-key='contract'], [data-security-key='valuation'], [data-security-key='propertyPurpose'], [data-security-key='transactionType'], [data-security-key='boarder'], [data-security-key='guarantor']").forEach((control) => {
         control.addEventListener("change", () => {
           collectAndUpdate(false);
+          const guarantorSecurity = state.securities[Number(control.dataset.securityIndex)];
+          if (control.dataset.securityKey === "guarantor" && control.checked && guarantorSecurity?.transactionType === "Purchasing" && state.securities.length > 1) {
+            guarantorSecurity.transactionType = "Owns Outright";
+            guarantorSecurity.contract = defaultContractForTransaction("Owns Outright");
+          }
+          if (control.dataset.securityKey === "guarantor" && control.checked && !state.guarantors.length) {
+            state.guarantors.push({ name: "", relationship: "" });
+          }
           render();
           saveDraft();
         });
@@ -5643,6 +5802,31 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           const index = Number(button.dataset.removeClient);
           state.clients.splice(index, 1);
           ensureDefaults();
+          render();
+          saveDraft();
+        });
+      });
+
+      document.querySelectorAll("[data-guarantee-fill]").forEach((button) => {
+        button.addEventListener("click", () => {
+          collectAndUpdate(false);
+          setGuaranteeTo80(Number(button.dataset.guaranteeFill));
+        });
+      });
+
+      document.querySelectorAll("[data-add-guarantor]").forEach((button) => {
+        button.addEventListener("click", () => {
+          collectAndUpdate(false);
+          state.guarantors.push({ name: "", relationship: "" });
+          render();
+          saveDraft();
+        });
+      });
+
+      document.querySelectorAll("[data-remove-guarantor]").forEach((button) => {
+        button.addEventListener("click", () => {
+          collectAndUpdate(false);
+          state.guarantors.splice(Number(button.dataset.removeGuarantor), 1);
           render();
           saveDraft();
         });
@@ -5952,10 +6136,29 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
                     <button class="icon-button danger" type="button" data-remove-client="${index}" aria-label="Remove applicant ${index + 1}" title="Remove applicant"${state.clients.length === 1 ? " disabled" : ""} data-icon="trash"></button>
                   </div>
                 `).join("")}
+                ${hasGuarantorSecurity() ? state.guarantors.map((guarantor, index) => `
+                  <div class="repeat-row applicant-row guarantor-row">
+                    <div class="applicant-fields">
+                      <div class="applicant-card-head">
+                        <h3 class="applicant-card-title">Guarantor ${index + 1}</h3>
+                      </div>
+                      <div class="mini-field">
+                        <label for="guarantorName${index}">Guarantor Name</label>
+                        <input id="guarantorName${index}" type="text" data-guarantor-index="${index}" data-guarantor-key="name" value="${escapeHtml(guarantor.name || "")}">
+                      </div>
+                      <div class="mini-field">
+                        <label for="guarantorRelationship${index}">Relationship to Applicants</label>
+                        <input id="guarantorRelationship${index}" type="text" data-guarantor-index="${index}" data-guarantor-key="relationship" placeholder="e.g. Parent of Applicant 1" value="${escapeHtml(guarantor.relationship || "")}">
+                      </div>
+                    </div>
+                    <button class="icon-button danger" type="button" data-remove-guarantor="${index}" aria-label="Remove guarantor ${index + 1}" title="Remove guarantor" data-icon="trash"></button>
+                  </div>
+                `).join("") : ""}
                 </div>
               </div>
             <div class="repeater-actions">
               <button class="button" type="button" data-add-client data-icon="plus">Add applicant</button>
+              ${hasGuarantorSecurity() ? `<button class="button" type="button" data-add-guarantor data-icon="plus">Add guarantor</button>` : ""}
             </div>
           </div>
         `;
@@ -6133,21 +6336,8 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
                       </label>
                     `).join("")}
                   </div>
-                  <div class="security-card-grid">
-                    <div class="mini-field wide${isPreApprovalFile ? " is-hidden" : ""}">
-                      <label for="securityAddress${index}">${requiredLabel("Security Address", isEstablished && !isPreApprovalFile)}</label>
-                      <input id="securityAddress${index}" type="text" data-security-index="${index}" data-security-key="address" data-address-search autocomplete="off" placeholder="Search or type address manually" value="${escapeHtml(security.address || "")}">
-                      <div class="address-status" data-address-status="securityAddress${index}"></div>
-                      <div class="address-suggestions is-hidden" data-address-suggestions="securityAddress${index}"></div>
-                    </div>
-                    <div class="mini-field${isPreApprovalFile ? " is-hidden" : ""}">
-                      <label for="securityValue${index}">${requiredLabel("Estimated Value / Purchase Price", isEstablished && !isPreApprovalFile)}</label>
-                      <input id="securityValue${index}" type="text" data-security-index="${index}" data-security-key="value" data-currency-field value="${escapeHtml(security.value || "")}">
-                    </div>
-                    <div class="mini-field">
-                      <label for="securityPropertyPurpose${index}">Property Purpose</label>
-                      <div class="property-purpose-controls">
-                        <div class="property-purpose-switch" role="radiogroup" aria-labelledby="securityPropertyPurpose${index}">
+                  <div class="security-options-row">
+                        <div class="property-purpose-switch" role="radiogroup" aria-label="Property purpose">
                           <label>
                             <input type="radio" name="securityPropertyPurpose${index}" data-security-index="${index}" data-security-key="propertyPurpose" value="Owner Occupied"${security.propertyPurpose === "Owner Occupied" ? " checked" : ""}>
                             OO
@@ -6166,7 +6356,21 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
                           FHOG
                         </label>
                         <input class="inline-detail${checkboxHasValue("fhogRequired", "FHOG") ? "" : " is-hidden"}" id="fhog${index}" type="text" data-fhog-detail placeholder="FHOG details" value="${escapeHtml(state.fhog || "")}">
-                      </div>
+                        <label class="choice mini-choice guarantor-choice">
+                          <input type="checkbox" data-security-index="${index}" data-security-key="guarantor"${security.guarantor ? " checked" : ""}>
+                          Guarantor security
+                        </label>
+                  </div>
+                  <div class="security-card-grid">
+                    <div class="mini-field wide${isPreApprovalFile ? " is-hidden" : ""}">
+                      <label for="securityAddress${index}">${requiredLabel("Security Address", isEstablished && !isPreApprovalFile)}</label>
+                      <input id="securityAddress${index}" type="text" data-security-index="${index}" data-security-key="address" data-address-search autocomplete="off" placeholder="Search or type address manually" value="${escapeHtml(security.address || "")}">
+                      <div class="address-status" data-address-status="securityAddress${index}"></div>
+                      <div class="address-suggestions is-hidden" data-address-suggestions="securityAddress${index}"></div>
+                    </div>
+                    <div class="mini-field${isPreApprovalFile ? " is-hidden" : ""}">
+                      <label for="securityValue${index}">${requiredLabel("Estimated Value / Purchase Price", isEstablished && !isPreApprovalFile)}</label>
+                      <input id="securityValue${index}" type="text" data-security-index="${index}" data-security-key="value" data-currency-field value="${escapeHtml(security.value || "")}">
                     </div>
                     <div class="mini-field">
                       <label for="securityTransactionType${index}">Transaction Type</label>
@@ -6695,7 +6899,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           <div class="security-link-card${cardSelected ? " is-selected" : ""}">
             <label class="choice mini-choice security-link-main">
               <input type="checkbox" data-loan-index="${loanIndex}" data-loan-security-link="${securityIndex}"${wholeSelected ? " checked" : ""}>
-              <span>${escapeHtml(securityLabel(securityIndex))}${wholeValue}</span>
+              <span>${escapeHtml(securityLabel(securityIndex))}${wholeValue}${security.guarantor ? " (Guarantor)" : ""}</span>
             </label>
             ${showLand || showBuild ? `
               <div class="security-link-components">
@@ -6794,8 +6998,8 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
             ${state.securities.length ? `
               <div class="loan-band loan-securities-band">
                 <div class="loan-band-title">${requiredLabel("Linked Securities", Boolean(state.securities.length))}</div>
-                <div class="security-link-grid">${renderLoanSecurityLinkOptions(loan, loanIndex)}</div>
-                <div class="repeater-actions">
+                <div class="security-link-grid">
+                  ${renderLoanSecurityLinkOptions(loan, loanIndex)}
                   <button class="button" type="button" data-add-security data-link-loan-index="${loanIndex}" data-icon="plus">Add security</button>
                 </div>
               </div>
@@ -6803,15 +7007,35 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
 
             <div class="loan-band">
               <div class="loan-band-title">Loan Summary</div>
-              <div class="loan-summary-grid">
+              ${hasGuarantorSecurity() ? `
+                <div class="loan-summary-grid">
+                  <div class="mini-field loan-summary-cell">
+                    <label for="loan${loanIndex}PrimaryValue">${loanFieldRequiredLabel("Primary Security", "loanSecurityValue", loan)}</label>
+                    <input id="loan${loanIndex}PrimaryValue" type="text" data-primary-value="${loanIndex}" data-currency-field value="${escapeHtml(primaryValueText(loan))}"${editablePrimaryIndex(loan) === null ? " readonly" : ""}>
+                    <p class="loan-summary-hint" data-primary-note="${loanIndex}">${escapeHtml(primarySecurityNote(loan))}</p>
+                  </div>
+                  <div class="mini-field loan-summary-cell">
+                    <label for="loan${loanIndex}GuaranteeLimit">Guarantee</label>
+                    <input id="loan${loanIndex}GuaranteeLimit" type="text" data-loan-index="${loanIndex}" data-loan-key="guaranteeLimit" data-currency-field value="${escapeHtml(loan.guaranteeLimit || "")}">
+                    <button class="button" type="button" data-guarantee-fill="${loanIndex}"${guaranteeReady(loan) ? "" : " disabled"}>Set LVR to 80%</button>
+                  </div>
+                  <div class="mini-field loan-summary-cell">
+                    <label for="loan${loanIndex}SecurityValue">Total Security Value</label>
+                    <input id="loan${loanIndex}SecurityValue" type="text" data-loan-index="${loanIndex}" data-loan-key="loanSecurityValue" data-currency-field value="${escapeHtml(loan.loanSecurityValue || "")}" readonly>
+                  </div>
+                </div>
+              ` : ""}
+              <div class="loan-summary-grid${hasGuarantorSecurity() ? " has-guarantee" : ""}">
                 <div class="mini-field loan-summary-cell">
                   <label for="loan${loanIndex}Amount">${loanFieldRequiredLabel("Base Loan", "loanAmount", loan)}</label>
                   <input id="loan${loanIndex}Amount" type="text" data-loan-index="${loanIndex}" data-loan-key="loanAmount" data-currency-field value="${escapeHtml(loan.loanAmount || "")}">
                 </div>
+                ${hasGuarantorSecurity() ? "" : `
                 <div class="mini-field loan-summary-cell">
                   <label for="loan${loanIndex}SecurityValue">${loanFieldRequiredLabel("Security Value", "loanSecurityValue", loan)}</label>
-                  <input id="loan${loanIndex}SecurityValue" type="text" data-loan-index="${loanIndex}" data-loan-key="loanSecurityValue" data-currency-field value="${escapeHtml(loan.loanSecurityValue || "")}">
-                </div>
+                  <input id="loan${loanIndex}SecurityValue" type="text" data-loan-index="${loanIndex}" data-loan-key="loanSecurityValue" data-primary-value="${loanIndex}" data-currency-field value="${escapeHtml(loan.loanSecurityValue || "")}"${primarySecurityIndexes(loan).length && editablePrimaryIndex(loan) === null ? " readonly" : ""}>
+                  <p class="loan-summary-hint" data-primary-note="${loanIndex}">${escapeHtml(primarySecurityNote(loan))}</p>
+                </div>`}
                 <div class="mini-field loan-summary-cell">
                   <label for="loan${loanIndex}BaseLvr">${loanFieldRequiredLabel("Base LVR", "baseLvr", loan)}</label>
                   <input id="loan${loanIndex}BaseLvr" type="text" data-loan-index="${loanIndex}" data-loan-key="baseLvr" data-percent-field value="${escapeHtml(loan.baseLvr || "")}">
@@ -7040,6 +7264,14 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         syncClientSelects();
       }
 
+      const guarantorInputs = Array.from(document.querySelectorAll("[data-guarantor-index]"));
+      if (guarantorInputs.length) {
+        guarantorInputs.forEach((input) => {
+          const index = Number(input.dataset.guarantorIndex);
+          state.guarantors[index] = { ...(state.guarantors[index] || {}), [input.dataset.guarantorKey]: input.value.trim() };
+        });
+      }
+
       const purposeInputs = Array.from(document.querySelectorAll("[data-purpose-index]"));
       if (purposeInputs.length) {
         const nextPurposes = [];
@@ -7059,7 +7291,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           const key = input.dataset.loanKey;
           nextLoans[index] = nextLoans[index] || blankLoan({ splits: [] });
           const rawValue = input.type === "checkbox" ? input.checked : input.value.trim();
-          nextLoans[index][key] = ["loanAmount", "loanSecurityValue", "lmi"].includes(key)
+          nextLoans[index][key] = ["loanAmount", "loanSecurityValue", "lmi", "guaranteeLimit"].includes(key)
             ? normalizeCurrencyValue(rawValue)
             : ["baseLvr", "postCapLvr", "interestRate"].includes(key)
               ? normalizePercent(rawValue)
@@ -7119,6 +7351,8 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         });
         state.loans = nextLoans.map((loan, index) => {
           const existing = state.loans?.[index] || blankLoan();
+          // The limit field is hidden without a guarantor security; don't blank the saved value.
+          if (!document.getElementById(`loan${index}GuaranteeLimit`)) loan.guaranteeLimit = existing.guaranteeLimit;
           return calculateLoanLvr(normalizeLoan({ ...existing, ...loan, splits: loan.splits?.length ? loan.splits : existing.splits }), activeId, activeEventType);
         });
         syncPrimaryLoanState();
@@ -7132,7 +7366,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           const index = Number(input.dataset.securityIndex);
           const key = input.dataset.securityKey;
           nextSecurities[index] = nextSecurities[index] || blankSecurity();
-          nextSecurities[index][key] = key === "boarder"
+          nextSecurities[index][key] = ["boarder", "guarantor"].includes(key)
             ? input.checked
             : ["value", "weeklyIncome", "investmentExpense"].includes(key)
             ? normalizeCurrencyValue(input.value)
@@ -7442,6 +7676,17 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           lmi.readOnly = Boolean(loan.depositScheme);
           if (document.activeElement !== lmi) lmi.value = loan.lmi || "";
         }
+        const securityValue = document.getElementById(`loan${index}SecurityValue`);
+        if (securityValue && document.activeElement !== securityValue) securityValue.value = loan.loanSecurityValue || "";
+        const primary = document.getElementById(`loan${index}PrimaryValue`);
+        if (primary) {
+          if (document.activeElement !== primary) primary.value = primaryValueText(loan);
+          primary.readOnly = editablePrimaryIndex(loan) === null;
+        }
+        const primaryNote = document.querySelector(`[data-primary-note="${index}"]`);
+        if (primaryNote) primaryNote.textContent = primarySecurityNote(loan);
+        const guaranteeButton = document.querySelector(`[data-guarantee-fill="${index}"]`);
+        if (guaranteeButton) guaranteeButton.disabled = !guaranteeReady(loan);
         const amount = document.getElementById(`loan${index}Amount`);
         const base = document.getElementById(`loan${index}BaseLvr`);
         const postCap = document.getElementById(`loan${index}PostCapLvr`);
@@ -7659,6 +7904,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
             ].filter(Boolean);
             return details.length ? `${client.name} (${details.join("; ")})` : client.name;
           })
+          .concat(namedGuarantors().map((guarantor) => `${guarantor.name} (Guarantor${guarantor.relationship ? `; Relationship: ${guarantor.relationship}` : ""})`))
           .filter(Boolean)
           .join(", ");
       }
@@ -7741,6 +7987,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       const parts = [];
       parts.push(`Security ${index + 1}`);
       if (security.address) parts.push(security.address);
+      if (security.guarantor) parts.push("Guarantor Security: Yes");
       if (security.value) parts.push(security.value);
       if (security.propertyPurpose) parts.push(`Property Purpose: ${security.propertyPurpose}`);
       if (security.propertyPurpose === "Owner Occupied" && security.boarder) parts.push("Boarder: Yes");
@@ -7827,7 +8074,9 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       if (loan.product) parts.push(`Product: ${loan.product}`);
       if (loan.loanAmount) parts.push(`Base Loan: ${loan.loanAmount}`);
       if (linkedSecuritySummary(loan)) parts.push(`Linked Securities: ${linkedSecuritySummary(loan)}`);
-      if (loan.loanSecurityValue) parts.push(`Security Value: ${loan.loanSecurityValue}`);
+      loanSecurityValueLines(loan).forEach(([label, value]) => {
+        if (value) parts.push(`${label}: ${value}`);
+      });
       if (loan.baseLvr) parts.push(`Base LVR: ${loan.baseLvr}`);
       if (loanLmiApplies(loan) && loanPrintLmiValue(loan)) parts.push(`LMI: ${loanPrintLmiValue(loan)}`);
       if (loanLmiApplies(loan) && loan.postCapLvr) parts.push(`Post Cap LVR: ${loan.postCapLvr}`);
@@ -8109,6 +8358,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     // Enough answers entered that discarding them would lose real work.
     function noteHasContent() {
       if ((state.clients || []).some((client) => client.name || client.income || client.incomeHtml)) return true;
+      if ((state.guarantors || []).some((guarantor) => guarantor.name || guarantor.relationship)) return true;
       if ((state.securities || []).some((security) => security.address || security.value)) return true;
       if ((state.loans || []).some((loan) => loan.loanAmount || loan.lender || loan.loanSecurityValue)) return true;
       if ((state.liabilities || []).some((liability) => liability.liability || liability.limit)) return true;
@@ -9006,7 +9256,14 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           `;
         })
         .join("");
-      return `<div class="print-applicant-list">${items}</div>`;
+      const guarantorItems = namedGuarantors().map((guarantor) => `
+            <div class="print-applicant-card">
+              <span class="print-applicant-name">${escapeHtml(guarantor.name)}</span>
+              <span class="print-applicant-detail"><strong>Role:</strong> Guarantor</span>
+              ${guarantor.relationship ? `<span class="print-applicant-detail"><strong>Relationship:</strong> ${escapeHtml(guarantor.relationship)}</span>` : ""}
+            </div>
+          `).join("");
+      return `<div class="print-applicant-list">${items}${guarantorItems}</div>`;
     }
 
     function printRowIsNA(row) {
@@ -9086,6 +9343,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         const lines = [
           ["Address", security.address],
           ["Value", securityValueSummaryPrintValue(security)],
+          ["Guarantor Security", security.guarantor ? "Yes" : ""],
           ["Property Purpose", security.propertyPurpose],
           ["Boarder", security.propertyPurpose === "Owner Occupied" && security.boarder ? "Yes" : ""],
           ["Transaction Type", security.transactionType],
@@ -9199,7 +9457,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         const lines = [
           ["Base Loan", loan.loanAmount],
           ["Linked Securities", linkedSecuritySummary(loan)],
-          ["Security Value", loan.loanSecurityValue],
+          ...loanSecurityValueLines(loan),
           ["Base LVR", loan.baseLvr],
           ...(loanLmiApplies(loan) ? [["LMI", loanPrintLmiValue(loan)], ["Post Cap LVR", loan.postCapLvr]] : []),
           ["5% Deposit Scheme", loan.depositScheme ? "Yes" : ""],
@@ -9659,6 +9917,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     function clearState() {
       Object.keys(state).forEach((key) => delete state[key]);
       state.clients = [{ name: "", income: "" }];
+      state.guarantors = [];
       state.securities = [blankSecurity()];
       state.liabilities = [blankLiability()];
       state.otherLenders = [
@@ -11849,6 +12108,13 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       const previousSecurities = Array.isArray(state.securities) ? state.securities : [];
       if (quickli.securities?.length) {
         state.securities = quickli.securities.map(normalizeSecurity);
+        // Quickli has no guarantor flag, so keep the broker's tick on the same property.
+        state.securities.forEach((security, index) => {
+          security.guarantor = previousSecurities.some((previous, previousIndex) => previous.guarantor
+            && (previous.address && security.address
+              ? previous.address.toLowerCase() === security.address.toLowerCase()
+              : previousIndex === index));
+        });
         state.securityValueOverridden = true;
         syncLegacySecurityFieldsFromSecurities();
       }
