@@ -80,14 +80,6 @@
     .sk-ava img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.04; }
     .sk-who b { display: block; font-size: 1.3rem; letter-spacing: -.02em; color: #fff; }
     .sk-who small { font-size: .9rem; color: rgba(255,255,255,.7); }
-    .sk-card1 .sk-rate { display: flex; align-items: center; gap: .6rem; margin: 1.25rem 0; padding: 1rem 0; border-block: 1px solid rgba(255,255,255,.12); font-size: .95rem; }
-    .sk-card1 ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 1.5rem; font-size: .85rem; line-height: 1.3; color: rgba(255,255,255,.7); }
-    .sk-card1 ul b { display: block; font-size: 1.6rem; letter-spacing: -.04em; line-height: 1.15; color: #fff; }
-    .sk-card1 .sk-btn { width: 100%; }
-    .sk-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .95rem; font-weight: 600; color: #fff; }
-    .sk-links a { display: inline-flex; align-items: center; gap: .45rem; transition: color .2s; }
-    .sk-links a:hover { color: #cddf5e; }
-    .sk-links iconify-icon { color: #cddf5e; }
 
     .sk-strip { position: relative; z-index: 2; display: flex; gap: 2rem; overflow-x: auto; scrollbar-width: none; padding: 1.1rem 1.5rem; border-top: 1px solid rgba(255,255,255,.1); background: #0a2424; font-size: .95rem; font-weight: 500; white-space: nowrap; color: #fff; }
     .sk-strip::-webkit-scrollbar { display: none; }
@@ -95,6 +87,35 @@
     .sk-strip iconify-icon { color: #cddf5e; }
 
     /* Teal, with a photo faded in behind */
+    /* Enquiry form, in the hero card */
+    .sk-card1 { scroll-margin-top: 1rem; }
+    .sk-card1 .sk-ava { width: 3.75rem; height: 3.75rem; }
+    .sk-card1 .sk-who small { display: flex; align-items: center; gap: .45rem; margin-top: .2rem; }
+    .sk-hero p.sk-fhint { margin: 1rem 0 1.1rem; font-size: .92rem; line-height: 1.5; color: rgba(255,255,255,.75); }
+    .sk-fhint a { color: #cddf5e; font-weight: 600; white-space: nowrap; }
+    .sk-fhint a:hover { text-decoration: underline; }
+    .sk-f { display: grid; gap: .65rem; }
+    .sk-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+    .sk-f label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .sk-f :is(input, select) { display: block; width: 100%; height: 3rem; padding: 0 1rem; border: 1px solid transparent; border-radius: .75rem; background: #fff; color: #0f2e2e; font: inherit; font-size: 1rem; outline: none; transition: box-shadow .15s; }
+    .sk-f ::placeholder { color: #66797a; opacity: 1; }
+    .sk-f :is(input, select):focus { box-shadow: 0 0 0 3px #cddf5e; }
+    .sk-f select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.5rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f2e2e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center; }
+    .sk-f select:invalid { color: #66797a; }
+    .sk-f option { color: #0f2e2e; }
+    .sk-f .sk-btn { width: 100%; margin-top: .35rem; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+    .sk-f .sk-btn:disabled { opacity: .7; cursor: wait; }
+    .sk-hero p.sk-ferr { font-size: .85rem; text-align: center; color: #ffb4a0; }
+    .sk-hero p.sk-fine { margin-top: .15rem; font-size: .625rem; line-height: 1.45; color: rgba(255,255,255,.42); }
+    .sk-done { flex-direction: column; align-items: center; gap: .5rem; padding: 1.5rem 0 .5rem; text-align: center; }
+    .sk-done iconify-icon { color: #cddf5e; }
+    .sk-done b { font-size: 1.2rem; color: #fff; }
+    .sk-hero .sk-done p { color: rgba(255,255,255,.75); }
+    .sk-done button { margin-top: .5rem; color: #cddf5e; font-size: .9rem; font-weight: 600; }
+    #how-it-works { padding-top: 4rem; padding-bottom: 4rem; }
+    .sk-howgrid { gap: 2.5rem; align-items: center; }
+    @media (min-width: 768px) { #how-it-works { padding-top: 6rem; padding-bottom: 6rem; } }
+    @media (min-width: 1024px) { .sk-howgrid { gap: 5rem; } }
     .sk-hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; opacity: .3; }
     .sk-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, #0F2E2E 25%, rgba(15,46,46,.6) 65%, rgba(15,46,46,.7)), linear-gradient(to top, #0a2424, transparent 30%); }
     .sk-svc-head { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
@@ -141,21 +162,6 @@
     .sk-form .w-10 iconify-icon { color: #cddf5e; }
     .sk-form h4 { font-size: 1.1rem; }
     .sk-form .text-gray-600 { font-size: 1rem; }
-    .sk-formhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1rem; }
-    #suresh-form { scroll-margin-top: 1rem; }
-    #suresh-form :is(input, select) { padding-left: .875rem; padding-right: .875rem; }
-    .sk-formgrid { gap: 2.5rem; }
-    @media (min-width: 768px) { #contact-form { padding-top: 6rem; padding-bottom: 6rem; } #suresh-form { padding: 1.75rem; } }
-    @media (min-width: 1024px) { .sk-formgrid { gap: 4rem; } #suresh-form { order: 0; align-self: start; } }
-    .sk-form form p.sk-fine { margin: .25rem 0 .5rem; font-size: .625rem; line-height: 1.4; color: rgba(255,255,255,.4); }
-    .sk-formhead a { color: #cddf5e; }
-    .sk-formhead a:hover { text-decoration: underline; }
-    .sk-form form :is(input, select) { background-color: #fff; border-color: #fff; color: #0f2e2e; }
-    .sk-form form ::placeholder { color: #66797a; }
-    .sk-form form :is(input, select):focus { box-shadow: 0 0 0 3px #cddf5e; }
-    .sk-form form option { background: #fff; color: #0f2e2e; }
-    .sk-form form label { color: #fff; }
-    .sk-form form p { color: rgba(255,255,255,.65); }
 
     /* Suresh */
     .sk-profile { display: grid; gap: 3rem; padding-top: 5rem; }
@@ -326,7 +332,6 @@
 
     [data-instagram][hidden] { display: none; }
     .sk-rated { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 2.5rem; padding: .6rem 1.2rem; border-radius: 99px; background: rgba(205,223,94,.1); border: 1px solid rgba(205,223,94,.25); color: #fff; font-weight: 600; }
-    .sk-form form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f2e2e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
 
 
     @media (max-width: 639px) {
@@ -381,32 +386,58 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         <p class="sk-kicker">Mortgage broker at Loan Studio</p>
         <h1 class="sk-title">Love the home? <span>Let's talk finance.</span></h1>
         <p class="sk-lead sk-sub">Talk to Suresh Kandasamy before you buy, build or refinance. He compares 40+ lenders and looks after you long after settlement.</p>
-        <div class="sk-acts"><a href="#suresh-form" class="sk-btn">Talk to Suresh <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a><a href="tel:+61433144207" class="sk-call"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon>0433 144 207</a></div>
+        <div class="sk-acts"><a href="tel:+61433144207" class="sk-call"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon>0433 144 207</a></div>
       </div>
-      <aside class="sk-card1" aria-label="About Suresh">
-        <div class="sk-who"><span class="sk-ava"><img src="/images/suresh-kandasamy-round.webp" width="462" height="462" alt=""></span><div><b>Suresh Kandasamy</b><small>Finance Consultant, Loan Studio</small></div></div>
-        <p class="sk-rate"><span class="sk-stars" role="img" aria-label="5 stars"><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon></span>5 stars on Google</p>
-        <ul><li><b>15 yrs</b>experience</li><li><b>$1B</b>lending written</li><li><b>40+</b>lenders</li></ul>
-        <a href="#suresh-form" class="sk-btn">Book a free chat</a>
-        <div class="sk-links"><a href="tel:+61433144207"><iconify-icon icon="solar:phone-linear" width="18"></iconify-icon>0433 144 207</a><a href="mailto:suresh@loanstudio.com.au"><iconify-icon icon="solar:letter-linear" width="18"></iconify-icon>Email Suresh</a></div>
+      <aside class="sk-card1" id="suresh-form" aria-label="Enquire with Suresh">
+        <div class="sk-who"><span class="sk-ava"><img src="/images/suresh-kandasamy-round.webp" width="462" height="462" alt=""></span><div><b>Talk to Suresh</b><small><span class="sk-stars" role="img" aria-label="5 stars"><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon></span>5 stars on Google</small></div></div>
+        <p class="sk-fhint">Leave your details and Suresh will call you back. Or call <a href="tel:+61433144207">0433 144 207</a>.</p>
+
+        <div id="form-success-message" class="sk-done hidden">
+          <iconify-icon icon="solar:check-circle-bold" width="44"></iconify-icon>
+          <b>Thanks, it's on its way</b>
+          <p>Suresh will be in touch shortly.</p>
+          <button type="button" onclick="location.reload()">Send another enquiry</button>
+        </div>
+
+        <div id="form-wrapper">
+          <form class="sk-f" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
+            <input type="hidden" name="form-name" value="suresh-kandasamy">
+            <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <input type="hidden" name="subject" data-remove-prefix value="New enquiry for Suresh from loanstudio.com.au">
+            <div class="sk-f2">
+              <label><span>Name</span><input type="text" id="f-name" name="name" placeholder="Name" autocomplete="name" required></label>
+              <label><span>Phone</span><input type="tel" id="f-phone" name="phone" placeholder="Phone" autocomplete="tel" required></label>
+            </div>
+            <label><span>Email</span><input type="email" id="f-email" name="email" placeholder="Email" autocomplete="email" required></label>
+            <label><span>What best describes you?</span><select id="f-customer_type" name="customer_type" required>
+              <option value="" disabled selected>What best describes you?</option>
+              <option value="first-home">First Home Buyer</option>
+              <option value="investor">Investor</option>
+              <option value="owner">Owner Occupier</option>
+            </select></label>
+            <button type="submit" id="form-submit-btn" class="sk-btn">Send to Suresh</button>
+            <p id="form-error-message" class="sk-ferr hidden"></p>
+            <p class="sk-fine">By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.</p>
+          </form>
+        </div>
       </aside>
     </div>
     <ul class="sk-strip" aria-label="What Suresh helps with"><li><iconify-icon icon="solar:home-2-linear" width="18"></iconify-icon>Purchases</li><li><iconify-icon icon="solar:key-linear" width="18"></iconify-icon>First home buyers</li><li><iconify-icon icon="solar:refresh-circle-linear" width="18"></iconify-icon>Refinancing</li><li><iconify-icon icon="solar:document-add-linear" width="18"></iconify-icon>Pre-approvals</li><li><iconify-icon icon="solar:city-linear" width="18"></iconify-icon>Construction loans</li><li><iconify-icon icon="solar:chart-square-linear" width="18"></iconify-icon>Investment loans</li></ul>
   </section>
 
-  <!-- Partnership Benefits & Form -->
-  <section id="contact-form" class="sk-form bg-white py-12 px-5 md:px-12 relative overflow-hidden">
+  <!-- How it works -->
+  <section id="how-it-works" class="sk-form bg-white px-6 md:px-12 relative overflow-hidden">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#E04E08]/8 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#0f2e2e]/10 rounded-full blur-3xl pointer-events-none translate-x-1/3 translate-y-1/3"></div>
     <div class="max-w-7xl mx-auto relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 sk-formgrid">
-        <!-- Benefits -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 sk-howgrid">
+        <!-- How it works -->
         <div>
           <span class="uppercase text-sm font-bold text-[#E04E08] tracking-[0.2em] font-sans block mb-4">How it works</span>
           <h2 class="text-3xl md:text-4xl font-sans font-semibold text-[#0f2e2e] mb-6 leading-tight">How our lending process can help you</h2>
-          <p class="text-gray-700 font-sans leading-relaxed mb-8">We are an award-winning boutique brokerage that makes funding your next home simple, whether you're buying, building or refinancing.</p>
-          <p class="text-[#0f2e2e] font-sans font-semibold mb-6">Working with Loan Studio means:</p>
-          <div class="space-y-5">
+          <p class="text-gray-700 font-sans leading-relaxed">We are an award-winning boutique brokerage that makes funding your next home simple, whether you're buying, building or refinancing.</p>
+        </div>
+        <div class="space-y-5">
             <div class="flex items-start gap-4">
               <div class="w-10 h-10 rounded-xl bg-[#E04E08]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <iconify-icon icon="solar:user-speak-linear" class="text-[#E04E08]" width="20"></iconify-icon>
@@ -443,69 +474,6 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
                 <p class="text-gray-600 text-sm font-sans">Suresh does the legwork, from comparing lenders through to settlement.</p>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Form -->
-        <div id="suresh-form" class="order-first bg-[#0f2e2e] rounded-2xl p-5 shadow-xl">
-          <div class="sk-formhead"><h3 class="text-2xl font-sans font-semibold text-white">Talk to Suresh</h3><a href="tel:+61433144207">or call 0433 144 207</a></div>
-
-          <!-- Success Message -->
-          <div id="form-success-message" class="hidden flex-col items-center justify-center text-center py-12 space-y-4">
-            <div class="w-16 h-16 bg-[#E04E08]/20 rounded-full flex items-center justify-center">
-              <iconify-icon icon="solar:check-circle-bold" class="text-[#E04E08]" width="40"></iconify-icon>
-            </div>
-            <h4 class="text-xl font-semibold text-white font-sans">Thank you!</h4>
-            <p class="text-white/70 font-sans">Your details have been submitted. Suresh will be in touch shortly.</p>
-            <button onclick="location.reload()" class="text-sm text-[#E04E08] hover:underline font-sans mt-2">Send another enquiry</button>
-          </div>
-
-          <!-- Form -->
-          <div id="form-wrapper">
-            <form class="space-y-3" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
-              <input type="hidden" name="form-name" value="suresh-kandasamy">
-              <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-              <input type="hidden" name="subject" data-remove-prefix value="New enquiry for Suresh from loanstudio.com.au">
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="f-name" class="text-sm text-white/70 font-sans block mb-1">Name <span class="text-[#E04E08]">*</span></label>
-                  <input type="text" id="f-name" name="name" placeholder="Your name" required class="w-full bg-white/10 border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
-                </div>
-                <div>
-                  <label for="f-phone" class="text-sm text-white/70 font-sans block mb-1">Phone <span class="text-[#E04E08]">*</span></label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="Phone number" required class="w-full bg-white/10 border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="f-email" class="text-sm text-white/70 font-sans block mb-1">Email <span class="text-[#E04E08]">*</span></label>
-                <input type="email" id="f-email" name="email" placeholder="Email address" required class="w-full bg-white/10 border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
-              </div>
-
-              <div>
-                <label for="f-customer_type" class="text-sm text-white/70 font-sans block mb-1">What best describes you? <span class="text-[#E04E08]">*</span></label>
-                <select id="f-customer_type" name="customer_type" required class="w-full bg-[#163b3b] border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white font-sans appearance-none cursor-pointer">
-                  <option value="" disabled selected class="bg-[#163b3b]">Select one</option>
-                  <option value="first-home" class="bg-[#163b3b]">First Home Buyer</option>
-                  <option value="investor" class="bg-[#163b3b]">Investor</option>
-                  <option value="owner" class="bg-[#163b3b]">Owner Occupier</option>
-                </select>
-              </div>
-              </div>
-
-              <p class="sk-fine font-sans">
-                By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.
-              </p>
-
-              <button type="submit" id="form-submit-btn" class="w-full bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full py-3 transition-colors">
-                Send to Suresh
-              </button>
-
-              <p id="form-error-message" class="hidden text-red-400 text-sm text-center font-sans"></p>
-            </form>
-          </div>
         </div>
       </div>
     </div>
