@@ -141,7 +141,13 @@
     .sk-form .w-10 iconify-icon { color: #cddf5e; }
     .sk-form h4 { font-size: 1.1rem; }
     .sk-form .text-gray-600 { font-size: 1rem; }
-    .sk-formhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1.75rem; }
+    .sk-formhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1rem; }
+    #suresh-form { scroll-margin-top: 1rem; }
+    #suresh-form :is(input, select) { padding-left: .875rem; padding-right: .875rem; }
+    .sk-formgrid { gap: 2.5rem; }
+    @media (min-width: 768px) { #contact-form { padding-top: 6rem; padding-bottom: 6rem; } #suresh-form { padding: 1.75rem; } }
+    @media (min-width: 1024px) { .sk-formgrid { gap: 4rem; } #suresh-form { order: 0; align-self: start; } }
+    .sk-form form p.sk-fine { margin: .25rem 0 .5rem; font-size: .625rem; line-height: 1.4; color: rgba(255,255,255,.4); }
     .sk-formhead a { color: #cddf5e; }
     .sk-formhead a:hover { text-decoration: underline; }
     .sk-form form :is(input, select) { background-color: #fff; border-color: #fff; color: #0f2e2e; }
@@ -364,7 +370,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
   <!-- Top bar, over every hero -->
   <header class="sk-bar"><div>
     <a href="https://loanstudio.com.au/" class="sk-brand"><img src="/images/logo.webp" alt="" width="32" height="32">Loan Studio</a>
-    <div class="sk-bar-r"><a href="tel:+61433144207" class="sk-call" aria-label="Call Suresh on 0433 144 207"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon><span>0433 144 207</span></a><a href="#contact-form" class="sk-pill">Talk to Suresh</a></div>
+    <div class="sk-bar-r"><a href="tel:+61433144207" class="sk-call" aria-label="Call Suresh on 0433 144 207"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon><span>0433 144 207</span></a><a href="#suresh-form" class="sk-pill">Talk to Suresh</a></div>
   </div></header>
 
   <!-- Hero -->
@@ -375,13 +381,13 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         <p class="sk-kicker">Mortgage broker at Loan Studio</p>
         <h1 class="sk-title">Love the home? <span>Let's talk finance.</span></h1>
         <p class="sk-lead sk-sub">Talk to Suresh Kandasamy before you buy, build or refinance. He compares 40+ lenders and looks after you long after settlement.</p>
-        <div class="sk-acts"><a href="#contact-form" class="sk-btn">Talk to Suresh <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a><a href="tel:+61433144207" class="sk-call"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon>0433 144 207</a></div>
+        <div class="sk-acts"><a href="#suresh-form" class="sk-btn">Talk to Suresh <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a><a href="tel:+61433144207" class="sk-call"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon>0433 144 207</a></div>
       </div>
       <aside class="sk-card1" aria-label="About Suresh">
         <div class="sk-who"><span class="sk-ava"><img src="/images/suresh-kandasamy-round.webp" width="462" height="462" alt=""></span><div><b>Suresh Kandasamy</b><small>Finance Consultant, Loan Studio</small></div></div>
         <p class="sk-rate"><span class="sk-stars" role="img" aria-label="5 stars"><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon><iconify-icon icon="solar:star-bold" width="16"></iconify-icon></span>5 stars on Google</p>
         <ul><li><b>15 yrs</b>experience</li><li><b>$1B</b>lending written</li><li><b>40+</b>lenders</li></ul>
-        <a href="#contact-form" class="sk-btn">Book a free chat</a>
+        <a href="#suresh-form" class="sk-btn">Book a free chat</a>
         <div class="sk-links"><a href="tel:+61433144207"><iconify-icon icon="solar:phone-linear" width="18"></iconify-icon>0433 144 207</a><a href="mailto:suresh@loanstudio.com.au"><iconify-icon icon="solar:letter-linear" width="18"></iconify-icon>Email Suresh</a></div>
       </aside>
     </div>
@@ -389,11 +395,11 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
   </section>
 
   <!-- Partnership Benefits & Form -->
-  <section id="contact-form" class="sk-form bg-white py-24 px-6 md:px-12 relative overflow-hidden">
+  <section id="contact-form" class="sk-form bg-white py-12 px-5 md:px-12 relative overflow-hidden">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#E04E08]/8 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#0f2e2e]/10 rounded-full blur-3xl pointer-events-none translate-x-1/3 translate-y-1/3"></div>
     <div class="max-w-7xl mx-auto relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 sk-formgrid">
         <!-- Benefits -->
         <div>
           <span class="uppercase text-sm font-bold text-[#E04E08] tracking-[0.2em] font-sans block mb-4">How it works</span>
@@ -441,7 +447,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         </div>
 
         <!-- Form -->
-        <div class="bg-[#0f2e2e] rounded-2xl p-8 shadow-xl">
+        <div id="suresh-form" class="order-first bg-[#0f2e2e] rounded-2xl p-5 shadow-xl">
           <div class="sk-formhead"><h3 class="text-2xl font-sans font-semibold text-white">Talk to Suresh</h3><a href="tel:+61433144207">or call 0433 144 207</a></div>
 
           <!-- Success Message -->
@@ -456,42 +462,44 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
 
           <!-- Form -->
           <div id="form-wrapper">
-            <form class="space-y-5" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
+            <form class="space-y-3" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
               <input type="hidden" name="form-name" value="suresh-kandasamy">
               <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
               <input type="hidden" name="subject" data-remove-prefix value="New enquiry for Suresh from loanstudio.com.au">
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="f-name" class="text-sm text-white/70 font-sans block mb-2">Name <span class="text-[#E04E08]">*</span></label>
-                  <input type="text" id="f-name" name="name" placeholder="Your name" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
+                  <label for="f-name" class="text-sm text-white/70 font-sans block mb-1">Name <span class="text-[#E04E08]">*</span></label>
+                  <input type="text" id="f-name" name="name" placeholder="Your name" required class="w-full bg-white/10 border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
                 </div>
                 <div>
-                  <label for="f-phone" class="text-sm text-white/70 font-sans block mb-2">Phone <span class="text-[#E04E08]">*</span></label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="Phone number" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
+                  <label for="f-phone" class="text-sm text-white/70 font-sans block mb-1">Phone <span class="text-[#E04E08]">*</span></label>
+                  <input type="tel" id="f-phone" name="phone" placeholder="Phone number" required class="w-full bg-white/10 border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
                 </div>
               </div>
 
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="f-email" class="text-sm text-white/70 font-sans block mb-2">Email <span class="text-[#E04E08]">*</span></label>
-                <input type="email" id="f-email" name="email" placeholder="Email address" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
+                <label for="f-email" class="text-sm text-white/70 font-sans block mb-1">Email <span class="text-[#E04E08]">*</span></label>
+                <input type="email" id="f-email" name="email" placeholder="Email address" required class="w-full bg-white/10 border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
               </div>
 
               <div>
-                <label for="f-customer_type" class="text-sm text-white/70 font-sans block mb-2">What best describes you? <span class="text-[#E04E08]">*</span></label>
-                <select id="f-customer_type" name="customer_type" required class="w-full bg-[#163b3b] border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white font-sans appearance-none cursor-pointer">
+                <label for="f-customer_type" class="text-sm text-white/70 font-sans block mb-1">What best describes you? <span class="text-[#E04E08]">*</span></label>
+                <select id="f-customer_type" name="customer_type" required class="w-full bg-[#163b3b] border border-white/20 rounded-lg py-2.5 focus:outline-none focus:border-[#E04E08] transition-colors text-white font-sans appearance-none cursor-pointer">
                   <option value="" disabled selected class="bg-[#163b3b]">Select one</option>
                   <option value="first-home" class="bg-[#163b3b]">First Home Buyer</option>
                   <option value="investor" class="bg-[#163b3b]">Investor</option>
                   <option value="owner" class="bg-[#163b3b]">Owner Occupier</option>
                 </select>
               </div>
+              </div>
 
-              <p class="text-xs text-white/40 font-sans leading-relaxed mb-4">
+              <p class="sk-fine font-sans">
                 By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.
               </p>
 
-              <button type="submit" id="form-submit-btn" class="w-full bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full py-3.5 transition-colors">
+              <button type="submit" id="form-submit-btn" class="w-full bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full py-3 transition-colors">
                 Send to Suresh
               </button>
 
@@ -543,7 +551,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           <span class="uppercase text-sm font-bold text-[#E04E08] tracking-[0.2em] font-sans block mb-4">Why Loan Studio</span>
           <h2 class="text-3xl md:text-4xl font-sans font-semibold text-[#0f2e2e] mb-6 leading-tight">One of Australia's most recognised mortgage brokerages</h2>
           <p class="text-gray-700 font-sans leading-relaxed mb-8">At Loan Studio, our brokers are experts in all types of home loans. We're proud to have been recognised across the industry for our top-level customer service and ability to find the best mortgage deals for our clients.</p>
-          <a href="#contact-form" class="inline-flex items-center gap-2 bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
+          <a href="#suresh-form" class="inline-flex items-center gap-2 bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
             Talk to Suresh <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
           </a>
         </div>
@@ -622,7 +630,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           </div>
         </div>
       </div>
-      <a href="#contact-form" class="inline-flex items-center gap-2 bg-[#0f2e2e] hover:bg-[#163b3b] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
+      <a href="#suresh-form" class="inline-flex items-center gap-2 bg-[#0f2e2e] hover:bg-[#163b3b] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
         Talk to Suresh <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
       </a>
     </div>
@@ -764,7 +772,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       <h2 class="text-3xl md:text-5xl font-sans font-semibold text-white mb-6 leading-tight">Ready to talk about your home loan?</h2>
       <p class="text-white text-lg font-sans font-light mb-10 max-w-xl mx-auto">Book a no-obligation chat with Suresh. He'll find the right loan for you and walk you through every step.</p>
       <div class="flex flex-wrap gap-4 justify-center">
-        <a href="#contact-form" class="inline-flex items-center gap-2 bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
+        <a href="#suresh-form" class="inline-flex items-center gap-2 bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
           Talk to Suresh <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
         </a>
         <a href="tel:+61433144207" class="sk-cta-call inline-flex items-center gap-2 border border-white/20 hover:border-[#cddf5e] text-white hover:text-[#cddf5e] font-semibold font-sans rounded-full pt-3.5 pr-8 pb-3.5 pl-8 transition-colors text-base">
@@ -880,13 +888,16 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       reelEnds();
     }
 
-    // Smooth scroll to form
-    document.querySelectorAll('a[href="#contact-form"]').forEach(anchor => {
+    // Buttons scroll straight to the form card
+    document.querySelectorAll('a[href="#suresh-form"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // images loading on the way can push the form down: land on it exactly once scrolling stops
+          const settle = () => { const off = target.getBoundingClientRect().top - 16; if (Math.abs(off) > 4) scrollBy({ top: off, behavior: 'smooth' }); };
+          if ('onscrollend' in window) addEventListener('scrollend', settle, { once: true }); else setTimeout(settle, 900);
         }
       });
     });
