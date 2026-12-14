@@ -1021,9 +1021,35 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     arrows.forEach(b => b.addEventListener('click', () => reel.scrollBy({ left: b.dataset.go * (reel.clientWidth + 16), behavior: 'smooth' })));
     reel.addEventListener('scroll', reelEnds, { passive: true });
 
-    // Suresh's Google reviews. The old live feed (grade.us, also used by /reviews) was shut down, so they're listed here.
+    // Suresh's Google reviews, copied from Loan Studio's Google profile (14 Dec 2026). The old live feed (grade.us) was shut down.
     // Add each as { name: 'First Last', text: 'Review text', link: 'https://www.google.com/maps/...' }. The section stays hidden while this list is empty.
-    const REVIEWS = [];
+    const REVIEWS = [
+          {
+                "name": "Jacyn Bradley",
+                "text": "Great brokerage to deal with. This is our second time dealing with Suresh and the  team at Loan Studio. Highly recommend.",
+                "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2poc1puWk9lSFoyVVVwU09XWkhUbTVZYjBSVFVtYxAB!2m1!1s0x0:0x25506f5b2d2457ea!3m1!1s2@1:CAIQACodChtycF9oOjhsZnZOeHZ2UUpSOWZHTm5Yb0RTUmc%7C%7C"
+          },
+          {
+                "name": "Dan Makris",
+                "text": "Suresh has been looking after my loans for years now. I wouldn't use or recommend anyone else. Always a seamless process with clear communication.",
+                "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tsWGFWZDBSWEJFWHpJeGFIUjFVSE5CZWt0TFRsRRAB!2m1!1s0x0:0x25506f5b2d2457ea!3m1!1s2@1:CAIQACodChtycF9oOklXaVd0RXBEXzIxaHR1UHNBektLTlE%7C%7C"
+          },
+          {
+                "name": "Colin Sivasundaram",
+                "text": "As we're all experiencing a level of financial inconvenience in these crazy times, I had asked a very good friend of mine how he was handling all things mortgage related. He mentioned a fantastic experience he had with Loan Studio's Suresh. He put me in contact. I am equally happy to say that I also had an amazing experience. Suresh came over and within the space of an hour had given me some very real options to save money by refinancing my mortgage. Loan Studio made the process as seamless as possible and I would highly recommend their services to anyone looking to explore refinancing options. Bravo!",
+                "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21OT1lXRjFSRkZvVjBOMVgxazFXRWhsUzBOelEyYxAB!2m1!1s0x0:0x25506f5b2d2457ea!3m1!1s2@1:CAIQACodChtycF9oOmNOYWF1RFFoV0N1X1k1WEhlS0NzQ2c%7C%7C"
+          },
+          {
+                "name": "Vignesh Mudaliar",
+                "text": "Best in the business! Suresh and the team has been fantastic throughout the process. Not my first time with them and not the last!",
+                "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21oNFlrMVdWa3BST1ZocU16WXpXbTVsWDJSSU4yYxAB!2m1!1s0x0:0x25506f5b2d2457ea!3m1!1s2@1:CAIQACodChtycF9oOmh4Yk1WVkpROVhqMzYzWm5lX2RIN2c%7C%7C"
+          },
+          {
+                "name": "Grant Pierce",
+                "text": "We used Suresh as our mortgage broker. He was wonderful to deal with and very transparent with everything. We had to make a few changes to our home loan while we were in our pre approval stage and suresh made the changes we needed quickly and with ease. Would highly recommend him to anyone.",
+                "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tWcWFIbGFjMlYyTURjMWNHbEpXRVZwVEZnemVIYxAB!2m1!1s0x0:0x25506f5b2d2457ea!3m1!1s2@1:CAIQACodChtycF9oOkVqaHlac2V2MDc1cGlJWEVpTFgzeHc%7C%7C"
+          }
+];
     if (REVIEWS.length) {
       const card = document.getElementById('review-card');
       REVIEWS.forEach(r => {
