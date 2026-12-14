@@ -1,6 +1,7 @@
 // GET /api/reviews: Loan Studio's Google reviews, straight from the Google Business Profile API.
 // Returns the same shape as /reviews-fallback.json: { rating, total, saved, reviews: [{ name, text, date, url }] }.
-// Until the API is set up (see scripts/REVIEWS-API-SETUP.md) it answers 503 and the site shows the saved reviews instead.
+// Until the API is set up (see scripts/REVIEWS-API-SETUP.md), or if Google fails, it answers with no reviews
+// (200, cached) and the site shows the saved reviews instead.
 // Netlify environment variables: GBP_CLIENT_ID, GBP_CLIENT_SECRET, GBP_REFRESH_TOKEN
 // (optional: GBP_ACCOUNT, e.g. "accounts/123", and GBP_LOCATION, e.g. "locations/456", to skip the lookup).
 
@@ -10,12 +11,12 @@ const MAX_PAGES = 4; // 50 reviews a page, newest first
 
 const json = (body, status, cacheSeconds) => new Response(JSON.stringify(body), {
   status,
-  headers: cacheSeconds ? {
+  headers: {
     'Content-Type': 'application/json',
     'Cache-Control': 'public, max-age=300',
     // Netlify's CDN keeps the answer, so Google is asked a few times a day at most
     'Netlify-CDN-Cache-Control': `public, durable, s-maxage=${cacheSeconds}, stale-while-revalidate=86400`,
-  } : { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  },
 });
 
 async function get(url, token) {
@@ -32,7 +33,8 @@ const clean = text => {
 
 export default async () => {
   const { GBP_CLIENT_ID: id, GBP_CLIENT_SECRET: secret, GBP_REFRESH_TOKEN: refresh } = process.env;
-  if (!id || !secret || !refresh) return json({ error: 'not set up' }, 503, 0);
+  // cached for an hour, so pages don't wait on this function while the API isn't set up (a deploy clears it)
+  if (!id || !secret || !refresh) return json({ status: 'not set up', reviews: [] }, 200, 3600);
   try {
     const t = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
@@ -70,7 +72,7 @@ export default async () => {
     return json({ rating: Math.round(rating * 10) / 10, total, saved: new Date().toISOString().slice(0, 10), source: 'google', reviews }, 200, 21600);
   } catch (e) {
     console.error('reviews:', e.message);
-    return json({ error: 'Google reviews unavailable' }, 502, 0);
+    return json({ status: 'Google reviews unavailable', reviews: [] }, 200, 300);
   }
 };
 

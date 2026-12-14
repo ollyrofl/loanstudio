@@ -58,6 +58,13 @@
   [headers.values]
     Cache-Control = "public, max-age=3600"
 
+# Notes and scripts in /scripts are for us, not visitors
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Redirects from old website
 [[redirects]]
   from = "/loan-studio-blog"

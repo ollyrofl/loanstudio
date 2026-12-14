@@ -48,7 +48,7 @@ In the Cloud console, with the project selected: **APIs & Services → Library**
 5. Click **Exchange authorization code for tokens**. Copy the **Refresh token**.
 
 ## 7. Put the keys in Netlify (2 min)
-Netlify (olly@loanstudio.com.au) → the live Loan Studio site → **Site configuration →
+Netlify (the Loan Studio account) → the live Loan Studio site → **Site configuration →
 Environment variables → Add a variable**, three times:
 
 | Key | Value |
