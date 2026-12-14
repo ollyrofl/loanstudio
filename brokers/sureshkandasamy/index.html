@@ -87,6 +87,18 @@
     .sk-strip iconify-icon { color: #cddf5e; }
 
     /* Teal, with a photo faded in behind */
+    /* Desktop enquiry form (original) */
+    .sk-formhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1.75rem; }
+    .sk-formhead a { color: #cddf5e; }
+    .sk-formhead a:hover { text-decoration: underline; }
+    .sk-form form :is(input, select) { background-color: #fff; border-color: #fff; color: #0f2e2e; }
+    .sk-form form ::placeholder { color: #66797a; }
+    .sk-form form :is(input, select):focus { box-shadow: 0 0 0 3px #cddf5e; }
+    .sk-form form option { background: #fff; color: #0f2e2e; }
+    .sk-form form label { color: #fff; }
+    .sk-form form p { color: rgba(255,255,255,.65); }
+    .sk-form form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f2e2e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    #suresh-form-lg { scroll-margin-top: 1rem; }
     /* Enquiry form, in the hero card */
     #suresh-form { scroll-margin-top: 1rem; }
     .sk-card1 .sk-rate { display: flex; align-items: center; gap: .6rem; margin: 1.25rem 0; padding: 1rem 0; border-block: 1px solid rgba(255,255,255,.12); font-size: .95rem; }
@@ -97,11 +109,11 @@
     .sk-links a { display: inline-flex; align-items: center; gap: .45rem; transition: color .2s; }
     .sk-links a:hover { color: #cddf5e; }
     .sk-links iconify-icon { color: #cddf5e; }
-    .sk-about, .sk-lowcard { display: none; }
+    .sk-about, .sk-lgform { display: none; }
     @media (min-width: 1024px) {
       .sk-about { display: block; }
-      #hero-form-slot:empty { display: none; }
-      .sk-lowcard { display: block; align-self: start; padding: 2rem; border-radius: 1rem; background: #0f2e2e; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+      #hero-form-slot { display: none; }
+      .sk-lgform { display: block; }
     }
     #suresh-form .sk-ava { width: 3.75rem; height: 3.75rem; }
     #suresh-form .sk-who small { display: flex; align-items: center; gap: .45rem; margin-top: .2rem; }
@@ -416,31 +428,31 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         <div class="sk-who"><span class="sk-ava"><img src="/images/suresh-kandasamy-round.webp" width="462" height="462" alt=""></span><div><b>Talk to Suresh</b><small><span class="sk-stars" role="img" aria-label="5 stars"><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon><iconify-icon icon="solar:star-bold" width="13"></iconify-icon></span>5 stars on Google</small></div></div>
         <p class="sk-fhint">Leave your details and Suresh will call you back. Or call <a href="tel:+61433144207">0433 144 207</a>.</p>
 
-        <div id="form-success-message" class="sk-done hidden">
+        <div id="form-success-message-m" class="sk-done hidden">
           <iconify-icon icon="solar:check-circle-bold" width="44"></iconify-icon>
           <b>Thanks, it's on its way</b>
           <p>Suresh will be in touch shortly.</p>
           <button type="button" onclick="location.reload()">Send another enquiry</button>
         </div>
 
-        <div id="form-wrapper">
-          <form class="sk-f" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
+        <div id="form-wrapper-m">
+          <form class="sk-f" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form-m">
             <input type="hidden" name="form-name" value="suresh-kandasamy">
             <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <input type="hidden" name="subject" data-remove-prefix value="New enquiry for Suresh from loanstudio.com.au">
             <div class="sk-f2">
-              <label><span>Name</span><input type="text" id="f-name" name="name" placeholder="Name" autocomplete="name" required></label>
-              <label><span>Phone</span><input type="tel" id="f-phone" name="phone" placeholder="Phone" autocomplete="tel" required></label>
+              <label><span>Name</span><input type="text" id="f-name-m" name="name" placeholder="Name" autocomplete="name" required></label>
+              <label><span>Phone</span><input type="tel" id="f-phone-m" name="phone" placeholder="Phone" autocomplete="tel" required></label>
             </div>
-            <label><span>Email</span><input type="email" id="f-email" name="email" placeholder="Email" autocomplete="email" required></label>
-            <label><span>What best describes you?</span><select id="f-customer_type" name="customer_type" required>
+            <label><span>Email</span><input type="email" id="f-email-m" name="email" placeholder="Email" autocomplete="email" required></label>
+            <label><span>What best describes you?</span><select id="f-customer_type-m" name="customer_type" required>
               <option value="" disabled selected>What best describes you?</option>
               <option value="first-home">First Home Buyer</option>
               <option value="investor">Investor</option>
               <option value="owner">Owner Occupier</option>
             </select></label>
-            <button type="submit" id="form-submit-btn" class="sk-btn">Send to Suresh</button>
-            <p id="form-error-message" class="sk-ferr hidden"></p>
+            <button type="submit" id="form-submit-btn-m" class="sk-btn">Send to Suresh</button>
+            <p id="form-error-message-m" class="sk-ferr hidden"></p>
             <details class="sk-fine"><summary>By sending, you consent to Loan Studio contacting you about home finance. <span>Privacy statement</span></summary>
               <p>By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.</p>
             </details>
@@ -505,20 +517,68 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           </div>
         </div>
 
-        <!-- Form: here on desktop, in the hero card on phones and tablets -->
-        <div id="low-form-slot" class="sk-lowcard"></div>
+        <!-- Form (desktop; phones and tablets get the short form in the hero) -->
+        <div id="suresh-form-lg" class="sk-lgform bg-[#0f2e2e] rounded-2xl p-8 shadow-xl">
+          <div class="sk-formhead"><h3 class="text-2xl font-sans font-semibold text-white">Talk to Suresh</h3><a href="tel:+61433144207">or call 0433 144 207</a></div>
+
+          <!-- Success Message -->
+          <div id="form-success-message" class="hidden flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-16 h-16 bg-[#E04E08]/20 rounded-full flex items-center justify-center">
+              <iconify-icon icon="solar:check-circle-bold" class="text-[#E04E08]" width="40"></iconify-icon>
+            </div>
+            <h4 class="text-xl font-semibold text-white font-sans">Thank you!</h4>
+            <p class="text-white/70 font-sans">Your details have been submitted. Suresh will be in touch shortly.</p>
+            <button onclick="location.reload()" class="text-sm text-[#E04E08] hover:underline font-sans mt-2">Send another enquiry</button>
+          </div>
+
+          <!-- Form -->
+          <div id="form-wrapper">
+            <form class="space-y-5" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
+              <input type="hidden" name="form-name" value="suresh-kandasamy">
+              <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <input type="hidden" name="subject" data-remove-prefix value="New enquiry for Suresh from loanstudio.com.au">
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="f-name" class="text-sm text-white/70 font-sans block mb-2">Name <span class="text-[#E04E08]">*</span></label>
+                  <input type="text" id="f-name" name="name" placeholder="Your name" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
+                </div>
+                <div>
+                  <label for="f-phone" class="text-sm text-white/70 font-sans block mb-2">Phone <span class="text-[#E04E08]">*</span></label>
+                  <input type="tel" id="f-phone" name="phone" placeholder="Phone number" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
+                </div>
+              </div>
+
+              <div>
+                <label for="f-email" class="text-sm text-white/70 font-sans block mb-2">Email <span class="text-[#E04E08]">*</span></label>
+                <input type="email" id="f-email" name="email" placeholder="Email address" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white placeholder-white/30 font-sans">
+              </div>
+
+              <div>
+                <label for="f-customer_type" class="text-sm text-white/70 font-sans block mb-2">What best describes you? <span class="text-[#E04E08]">*</span></label>
+                <select id="f-customer_type" name="customer_type" required class="w-full bg-[#163b3b] border border-white/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#E04E08] transition-colors text-white font-sans appearance-none cursor-pointer">
+                  <option value="" disabled selected class="bg-[#163b3b]">Select one</option>
+                  <option value="first-home" class="bg-[#163b3b]">First Home Buyer</option>
+                  <option value="investor" class="bg-[#163b3b]">Investor</option>
+                  <option value="owner" class="bg-[#163b3b]">Owner Occupier</option>
+                </select>
+              </div>
+
+              <p class="text-xs text-white/40 font-sans leading-relaxed mb-4">
+                By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.
+              </p>
+
+              <button type="submit" id="form-submit-btn" class="w-full bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full py-3.5 transition-colors">
+                Send to Suresh
+              </button>
+
+              <p id="form-error-message" class="hidden text-red-400 text-sm text-center font-sans"></p>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <script>
-    // One form: in the hero card on phones and tablets, beside How it works on desktop
-    (function () {
-      var form = document.getElementById('suresh-form'), hero = document.getElementById('hero-form-slot'), low = document.getElementById('low-form-slot');
-      var wide = matchMedia('(min-width: 1024px)');
-      function place() { (wide.matches ? low : hero).appendChild(form); }
-      place(); wide.addEventListener ? wide.addEventListener('change', place) : wide.addListener(place);
-    })();
-  </script>
   <!-- Suresh -->
   <section class="bg-[#0F2E2E] px-6 md:px-12 relative overflow-hidden">
     <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-[#cddf5e]/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -901,7 +961,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     document.querySelectorAll('a[href="#suresh-form"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const target = document.getElementById(matchMedia('(min-width: 1024px)').matches ? 'suresh-form-lg' : 'suresh-form');
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           // images loading on the way can push the form down: land on it exactly once scrolling stops
@@ -913,13 +973,14 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
 
 
     // Form submission
-    document.getElementById('netlify-ajax-form').addEventListener('submit', function (e) {
+    // Two copies of the form (hero on phones/tablets, lower section on desktop); same Netlify form
+    [['netlify-ajax-form', ''], ['netlify-ajax-form-m', '-m']].forEach(([formId, x]) => document.getElementById(formId).addEventListener('submit', function (e) {
       e.preventDefault();
       const form = e.target;
-      const submitBtn = document.getElementById('form-submit-btn');
-      const errorMessage = document.getElementById('form-error-message');
-      const successMessage = document.getElementById('form-success-message');
-      const formWrapper = document.getElementById('form-wrapper');
+      const submitBtn = document.getElementById('form-submit-btn' + x);
+      const errorMessage = document.getElementById('form-error-message' + x);
+      const successMessage = document.getElementById('form-success-message' + x);
+      const formWrapper = document.getElementById('form-wrapper' + x);
       const originalBtnText = submitBtn.innerText;
 
       submitBtn.innerText = 'Sending...';
@@ -947,7 +1008,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
           submitBtn.innerText = originalBtnText;
           submitBtn.disabled = false;
         });
-    });
+    }));
   </script>
 </body>
 </html>
