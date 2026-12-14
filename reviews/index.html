@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="dns-prefetch" href="https://platform.reviewmgr.com">
+  <link rel="dns-prefetch" href="https://elfsightcdn.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:locale" content="en_AU">
@@ -207,13 +207,8 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
   <section class="bg-[#0a2020] py-24 px-6 md:px-12 relative overflow-hidden">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#cddf5e]/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Live ReviewMgr widget — auto-updates as new reviews come in -->
-      <div class="reviewmgr-stream"
-           data-url="https://www.reviewr.app/loanstudio/"
-           data-show-aggregate-rating="false"
-           data-include-empty="false"
-           data-review-limit="18">
-      </div>
+      <!-- Live Google reviews (Elfsight, with saved fallback) — auto-updates as new reviews come in -->
+      <div class="ls-reviews" data-limit="18"></div>
 
       <!-- Google CTA -->
       <div class="mt-12 text-center">
@@ -392,7 +387,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       document.getElementById('mobile-menu').classList.toggle('hidden');
     });
   </script>
-  <script src="https://platform.reviewmgr.com/stream.js"></script>
+  <script src="/reviews-widget.js" defer></script>
 
 <script>
 (function(){

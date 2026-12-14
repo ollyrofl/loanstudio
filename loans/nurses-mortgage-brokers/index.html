@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="dns-prefetch" href="https://platform.reviewmgr.com">
+  <link rel="dns-prefetch" href="https://elfsightcdn.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:locale" content="en_AU">
@@ -474,13 +474,8 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
                 <div class="w-24 h-1 bg-[#92B150] mt-6"></div>
               </div>
       
-              <!-- Live ReviewMgr widget — 2 rows -->
-              <div class="homepage-reviews-widget reviewmgr-stream"
-                   data-url="https://www.reviewr.app/loanstudio/"
-                   data-show-aggregate-rating="false"
-                   data-include-empty="false"
-                   data-review-limit="6">
-              </div>
+              <!-- Live Google reviews (Elfsight, with saved fallback) — 2 rows -->
+              <div class="homepage-reviews-widget ls-reviews" data-limit="6"></div>
       
               <div class="mt-12 text-center">
                 <h3 class="text-xl font-semibold text-white font-sans mb-10">
@@ -1014,6 +1009,6 @@ const SEARCH_INDEX = [
 })();
 </script>
 <script src="/forms.js"></script>
-<script src="https://platform.reviewmgr.com/stream.js" defer></script>
+<script src="/reviews-widget.js" defer></script>
 </body>
 </html>
