@@ -94,7 +94,7 @@
     .sk-strip li { display: flex; align-items: center; gap: .5rem; }
     .sk-strip iconify-icon { color: #cddf5e; }
 
-    /* Teal, with a photo faded in behind (picked on the preview switch) */
+    /* Teal, with a photo faded in behind */
     .sk-hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; opacity: .3; }
     .sk-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, #0F2E2E 25%, rgba(15,46,46,.6) 65%, rgba(15,46,46,.7)), linear-gradient(to top, #0a2424, transparent 30%); }
     .sk-ico { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .9rem; background: #0f2e2e; color: #cddf5e; }
@@ -184,10 +184,14 @@
     .sk-dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: #305047; color: #fff; box-shadow: 0 0 0 4px #0f2e2e; transition: background .3s, color .3s, box-shadow .3s; }
     .sk-dot iconify-icon { transform: scale(.75); }
     .sk-stages :is(.done, .now) .sk-dot { background: #cddf5e; color: #0f2e2e; }
-    .sk-stages .now .sk-dot { box-shadow: 0 0 0 4px #0f2e2e, 0 0 0 7px #cddf5e; }
     .sk-stages button:hover .sk-dot { background: #fff; color: #0f2e2e; }
-    .sk-label { display: none; font-size: .78rem; white-space: nowrap; color: #c3cfcb; transition: color .3s; }
-    .sk-stages .now .sk-label { color: #fff; font-weight: 600; }
+    /* The stage being built (.next) gets an empty outline; once it's built (.now) the outline fills while the house holds, then the next stage starts */
+    .sk-dot { position: relative; }
+    .sk-dot::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; opacity: 0; background: conic-gradient(#cddf5e calc(var(--r, 0) * 1turn), rgba(205,223,94,.28) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); transition: opacity .3s; }
+    .sk-stages .next .sk-dot::after { --r: 0; opacity: 1; }
+    .sk-stages .now .sk-dot::after { opacity: 1; }
+    .sk-label { display: none; max-width: 4.5rem; font-size: .74rem; line-height: 1.2; text-align: center; color: #c3cfcb; transition: color .3s; }
+    .sk-stages :is(.now, .next) .sk-label { color: #fff; font-weight: 600; }
 
     @media (min-width: 1024px) {
       .sk-journey { padding-inline: 3rem; }
@@ -280,14 +284,6 @@
       .sk-foot-links { font-size: 1.05rem; }
     }
 
-
-    /* Preview only: switch between the general and construction pages */
-    .sk-switch { position: fixed; z-index: 60; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; align-items: center; padding: .3rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); }
-    .sk-switch[hidden] { display: none; }
-    .sk-switch span { padding: 0 .3rem 0 .5rem; font-size: .75rem; font-weight: 600; color: #7a8a87; }
-    .sk-switch button { padding: .6rem .8rem; border-radius: 99px; font-size: .9rem; font-weight: 600; color: #0f2e2e; white-space: nowrap; cursor: pointer; }
-    .sk-switch button[aria-pressed=true] { background: #0f2e2e; color: #fff; }
-
     @media (max-width: 767px) { .sk-cta-call { display: none !important; } .sk-hero .sk-acts { display: none; } .sk-hero .sk-lead { margin-bottom: 0; } .sk-hero .sk-in { gap: 1.75rem; } }
     @media (max-width: 1023px) { .sk-foot-pic { height: 14rem; margin-top: -.75rem; } }
     /* Motion: sections rise in as you reach them, the hero arrives on load */
@@ -308,7 +304,6 @@
     .sk-rated { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 2.5rem; padding: .6rem 1.2rem; border-radius: 99px; background: rgba(205,223,94,.1); border: 1px solid rgba(205,223,94,.25); color: #fff; font-weight: 600; }
     .sk-form form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f2e2e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
 
-    /* Preview switch, never shown to the public */
 
     @media (max-width: 639px) {
       .grid-cols-5 { grid-template-columns: minmax(0, 2.1fr) repeat(4, minmax(0, 1fr)); }
@@ -350,7 +345,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
   <!-- Navigation -->
   <!-- Top bar, over every hero -->
   <header class="sk-bar"><div>
-    <a href="/" class="sk-brand"><img src="/images/logo.webp" alt="" width="32" height="32">Loan Studio</a>
+    <a href="https://loanstudio.com.au/" class="sk-brand"><img src="/images/logo.webp" alt="" width="32" height="32">Loan Studio</a>
     <div class="sk-bar-r"><a href="tel:+61433144207" class="sk-call" aria-label="Call Suresh on 0433 144 207"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon><span>0433 144 207</span></a><a href="#contact-form" class="sk-pill">Talk to Suresh</a></div>
   </div></header>
 
@@ -443,9 +438,10 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
 
           <!-- Form -->
           <div id="form-wrapper">
-            <form class="space-y-5" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" id="netlify-ajax-form">
+            <form class="space-y-5" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
               <input type="hidden" name="form-name" value="suresh-kandasamy">
-              <input type="hidden" name="subject" value="New construction loan enquiry for Suresh from loanstudio.com.au">
+              <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <input type="hidden" name="subject" data-remove-prefix value="New construction loan enquiry for Suresh from loanstudio.com.au">
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -549,13 +545,13 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
         </div>
         <ol class="sk-stages">
           <li><button type="button" data-end="0.6" aria-label="Settlement"><span class="sk-dot"><iconify-icon icon="mdi:key-variant" width="22"></iconify-icon></span><span class="sk-label">Settlement</span></button></li>
-          <li><button type="button" data-end="1.2" aria-label="Deposit"><span class="sk-dot"><iconify-icon icon="mdi:file-sign" width="22"></iconify-icon></span><span class="sk-label">Deposit</span></button></li>
-          <li><button type="button" data-end="2" aria-label="Base"><span class="sk-dot"><iconify-icon icon="mdi:shovel" width="22"></iconify-icon></span><span class="sk-label">Base</span></button></li>
-          <li><button type="button" data-end="5.6" aria-label="Frame"><span class="sk-dot"><iconify-icon icon="mdi:home-roof" width="22"></iconify-icon></span><span class="sk-label">Frame</span></button></li>
-          <li><button type="button" data-end="8.1" aria-label="Lock-up"><span class="sk-dot"><iconify-icon icon="mdi:door-closed-lock" width="22"></iconify-icon></span><span class="sk-label">Lock-up</span></button></li>
+          <li><button type="button" data-end="1.4" aria-label="Deposit"><span class="sk-dot"><iconify-icon icon="mdi:file-sign" width="22"></iconify-icon></span><span class="sk-label">Deposit</span></button></li>
+          <li><button type="button" data-end="1.8" aria-label="Base"><span class="sk-dot"><iconify-icon icon="mdi:shovel" width="22"></iconify-icon></span><span class="sk-label">Base</span></button></li>
+          <li><button type="button" data-end="5.9" aria-label="Frame"><span class="sk-dot"><iconify-icon icon="mdi:home-roof" width="22"></iconify-icon></span><span class="sk-label">Frame</span></button></li>
+          <li><button type="button" data-end="8" aria-label="Lock-up"><span class="sk-dot"><iconify-icon icon="mdi:door-closed-lock" width="22"></iconify-icon></span><span class="sk-label">Lock-up</span></button></li>
           <li><button type="button" data-end="8.7" aria-label="Fixing"><span class="sk-dot"><iconify-icon icon="mdi:format-paint" width="22"></iconify-icon></span><span class="sk-label">Fixing</span></button></li>
-          <li><button type="button" data-end="9.4" aria-label="Completion"><span class="sk-dot"><iconify-icon icon="mdi:home-outline" width="22"></iconify-icon></span><span class="sk-label">Completion</span></button></li>
-          <li><button type="button" data-end="11.9" aria-label="And beyond"><span class="sk-dot"><iconify-icon icon="mdi:home-heart" width="22"></iconify-icon></span><span class="sk-label">And beyond</span></button></li>
+          <li><button type="button" data-end="9.1" aria-label="Completion"><span class="sk-dot"><iconify-icon icon="mdi:home-outline" width="22"></iconify-icon></span><span class="sk-label">Completion</span></button></li>
+          <li><button type="button" data-end="10.4" aria-label="And beyond"><span class="sk-dot"><iconify-icon icon="mdi:home-heart" width="22"></iconify-icon></span><span class="sk-label">And beyond</span></button></li>
         </ol>
       </div>
     </div>
@@ -831,7 +827,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     </div>
   </section>
   <!-- Reviews -->
-  <section id="reviews" class="bg-[#0a2020] py-24 px-6 md:px-12 relative overflow-hidden">
+  <section id="reviews" hidden class="bg-[#0a2020] py-24 px-6 md:px-12 relative overflow-hidden">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#cddf5e]/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="max-w-7xl mx-auto relative z-10 text-center">
       <span class="uppercase text-sm font-bold text-[#cddf5e] tracking-[0.2em] font-sans block mb-4">Customer reviews</span>
@@ -898,84 +894,100 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       <div class="text-center space-y-2 sk-legal">
         <p class="text-white text-xs font-sans">Suresh Kandasamy is a credit representative (422971) of Port Group Pty Ltd ACN 132 877 699 (Australian Credit Licence 389460).</p>
         <p class="text-white text-xs font-sans">Loan Studio Pty Ltd | <strong>ABN</strong> 11 687 530 230 | <strong>Authorised Credit Representative</strong> 570279 of Port Group Pty Ltd | <strong>Australian Credit Licence</strong> 389460</p>
-        <p class="text-white text-xs font-sans">6.09/425 Smith Street, Fitzroy VIC 3065 | <a href="/privacy-policy" class="underline hover:text-[#cddf5e] transition-colors">Privacy Policy</a></p>
+        <p class="text-white text-xs font-sans">6.09/425 Smith Street, Fitzroy VIC 3065 | <a href="https://loanstudio.com.au/privacy-policy/" class="underline hover:text-[#cddf5e] transition-colors">Privacy Policy</a></p>
         <p class="text-white/60 text-xs font-sans">Copyright © 2026 | Loan Studio Group Pty Ltd</p>
       </div>
     </div>
   </footer>
-
-
-  <div class="sk-switch" role="group" aria-label="Preview pages" hidden>
-    <span>Page</span><button type="button" data-page="general">General</button><button type="button" data-page="construction">Construction</button>
-  </div>
 
   <script>
     // Suresh's Instagram, used in the profile and the footer
     const INSTAGRAM = 'https://www.instagram.com/suresh_financebroker/';
     document.querySelectorAll('[data-instagram]').forEach(a => { if (INSTAGRAM) { a.href = INSTAGRAM; a.hidden = false; } });
 
-    // Preview only: the page switch shows off the live site, or on it with ?preview in the address
-    const pageSwitch = document.querySelector('.sk-switch');
-    if (!/(^|\.)loanstudio\.com\.au$/.test(location.hostname) || new URLSearchParams(location.search).has('preview')) {
-      pageSwitch.querySelectorAll('[data-page]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.page === document.body.dataset.page)));
-      pageSwitch.hidden = false;
-      pageSwitch.addEventListener('click', ({ target: b }) => {
-        if (b.dataset.page && b.dataset.page !== document.body.dataset.page) location.href = '/brokers/sureshkandasamy/' + (b.dataset.page === 'construction' ? 'construction/' : '') + location.search;
-      });
-    }
 
-    // The house builds stage by stage. Each stage plays at a speed that gives about the same reading time. Click a stage to jump to it.
+    // The house builds stage by stage. While a stage is being built, the line grows towards its dot in step with the video.
+    // When the line arrives the dot fills, then the house holds while the dot's outline fills, and the next stage starts.
+    // Pause freezes it wherever it is. Click a stage to watch just that stage.
     const build = document.querySelector('.sk-build'), track = document.querySelector('.sk-stages'), pauseBtn = document.querySelector('.sk-pause');
     const steps = [...track.querySelectorAll('button')], panels = [...document.querySelectorAll('.sk-panel')], ends = steps.map(b => +b.dataset.end);
-    const SECONDS = 3.2;
-    // "stepped" shows one still per stage: used for reduced motion, and when the browser blocks autoplay
-    let at = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, stepped = !auto, held = !auto, seen = false, wait, loop;
+    const last = steps.length - 1, HOLD = 2200, LAST_HOLD = 3200, PLAY = 1.6;   // ms to hold on each stage, and roughly how many seconds each stage takes to build
     const from = i => i ? ends[i - 1] : 0;
-    const line = done => track.style.setProperty('--p', Math.max(0, at - 1 + done) / (steps.length - 1));
+    // "stepped" jumps straight to each finished stage: used for reduced motion, and when the browser blocks autoplay
+    let at = 0, mode = 'hold', held = 0, started = false, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, stepped = !auto, seen = false, loop, tick0;
+    const setLine = p => track.style.setProperty('--p', p);
+    const setRing = r => track.style.setProperty('--r', r);
     function setAuto(on) {
-      auto = on; held = !on;
+      auto = on;
       pauseBtn.setAttribute('aria-label', on ? 'Pause' : 'Play');
       pauseBtn.firstElementChild.setAttribute('icon', on ? 'mdi:pause' : 'mdi:play');
     }
-    function showStage(i) {
+    function mark(i, arrived) {
       at = i;
-      steps.forEach((b, n) => { b.parentElement.className = n < i ? 'done' : n === i ? 'now' : ''; b.toggleAttribute('aria-current', n === i); });
+      steps.forEach((b, n) => { b.parentElement.className = n < i ? 'done' : n > i ? '' : arrived ? 'now' : 'next'; b.toggleAttribute('aria-current', n === i); });
       panels.forEach((p, n) => p.classList.toggle('on', n === i));
-      const paid = +panels[i].dataset.paid, parts = document.querySelectorAll('.sk-paid i');
+      // The money is paid once the stage is built
+      const paid = arrived ? +panels[i].dataset.paid : i ? +panels[i - 1].dataset.paid : 0;
       document.querySelector('.sk-paid b').textContent = paid + '%';
-      let sum = 0; parts.forEach(s => { sum += +s.style.flexGrow; s.classList.toggle('on', sum <= paid); });
+      let sum = 0; document.querySelectorAll('.sk-paid i').forEach(s => { sum += +s.style.flexGrow; s.classList.toggle('on', sum <= paid); });
     }
-    function stopStage() { clearTimeout(wait); cancelAnimationFrame(loop); build.ontimeupdate = null; build.pause(); }
-    function finish(pause) {
-      stopStage(); line(1);
-      if (auto && seen) wait = setTimeout(() => playStage((at + 1) % steps.length), pause);
+    const running = () => auto && seen;
+    function frame(t) {
+      const dt = t - (tick0 ?? t); tick0 = t;
+      if (mode === 'build') {
+        const done = Math.min(1, Math.max(0, (build.currentTime - from(at)) / (ends[at] - from(at))));
+        if (at) setLine((at - 1 + done) / last);
+        if (done >= 1 || build.ended) return arrive(at);
+      } else if (running()) {
+        held += dt;
+        setRing(Math.min(1, held / (at === last ? LAST_HOLD : HOLD)));
+        if (held >= (at === last ? LAST_HOLD : HOLD)) return buildStage(at === last ? 0 : at + 1);
+      }
+      loop = requestAnimationFrame(frame);
     }
-    function follow() {
+    function run() { cancelAnimationFrame(loop); tick0 = undefined; loop = requestAnimationFrame(frame); }
+    function arrive(i) {
+      cancelAnimationFrame(loop); build.pause();
+      if (Math.abs(build.currentTime - ends[i]) > .1) build.currentTime = ends[i] - .04;
+      mode = 'hold'; held = 0; setRing(0); setLine(i / last); mark(i, true);
+      run();
+    }
+    function buildStage(i) {
       cancelAnimationFrame(loop);
-      const done = (build.currentTime - from(at)) / (ends[at] - from(at));
-      if (done >= 1 || build.ended) return finish(at === steps.length - 1 ? 1600 : Math.max(150, (SECONDS - (ends[at] - from(at)) / build.playbackRate) * 1000));
-      line(Math.max(0, done)); loop = requestAnimationFrame(follow);
+      mark(i, false); setRing(0); setLine(i ? (i - 1) / last : 0);
+      if (!build.readyState) { mode = 'hold'; held = 0; build.addEventListener('loadedmetadata', () => buildStage(i), { once: true }); build.load(); return; }
+      if (stepped) return arrive(i);
+      mode = 'build';
+      if (Math.abs(build.currentTime - from(i)) > .1) build.currentTime = from(i);
+      build.playbackRate = Math.min(2, Math.max(.5, (ends[i] - from(i)) / PLAY));
+      if (!running()) return;   // waits here until it's played or scrolled back into view
+      build.play().then(run, err => { if (err.name === 'NotAllowedError') { stepped = true; arrive(i); } });
     }
-    function still() { build.currentTime = ends[at] - .05; finish(SECONDS * 1000); }
-    function playStage(i) {
-      stopStage(); showStage(i);
-      if (!build.readyState) { build.addEventListener('loadedmetadata', () => playStage(at), { once: true }); build.load(); return; }
-      if (stepped) return still();
-      if (Math.abs(build.currentTime - from(i)) > .12) build.currentTime = from(i);
-      build.playbackRate = Math.min(1.2, Math.max(.5, (ends[i] - from(i)) / SECONDS));
-      build.play().then(() => { build.ontimeupdate = follow; follow(); }, err => {
-        if (err.name !== 'NotAllowedError') return;
-        stepped = true; still();
-      });
+    function resume() {
+      if (!running()) { cancelAnimationFrame(loop); build.pause(); return; }
+      if (mode === 'build') build.play().then(run, () => { stepped = true; arrive(at); });
+      else run();
     }
-    track.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setAuto(false); playStage(steps.indexOf(b)); } });
+    track.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      setAuto(false); stepped = false; started = true;
+      // Watch the chosen stage being built, then stop on it
+      const i = steps.indexOf(b); mark(i, false); setLine(i ? (i - 1) / last : 0); mode = 'build';
+      build.currentTime = from(i); build.playbackRate = Math.min(2, Math.max(.5, (ends[i] - from(i)) / PLAY));
+      build.play().then(run, () => arrive(i));
+    });
     pauseBtn.addEventListener('click', () => {
       setAuto(!auto);
-      if (!auto) return stopStage();
-      stepped = false; playStage(at);   // a tap lets the browser play the video
+      if (auto) stepped = false;   // a tap lets the browser play the video
+      resume();
     });
-    showStage(0); line(1); setAuto(auto);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) stopStage(); else if (!held) playStage(at); }, { threshold: .25 }).observe(document.querySelector('.sk-j-card'));
+    setAuto(auto); mark(0, false); setLine(0);
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (!seen) { cancelAnimationFrame(loop); build.pause(); }
+      else if (started) resume();
+      else { started = true; buildStage(0); }
+    }, { threshold: .25 }).observe(document.querySelector('.sk-j-card'));
 
 
     // Motion: rise in on scroll, and count the big numbers up. Nothing is hidden if this script doesn't run.
@@ -1009,35 +1021,24 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     arrows.forEach(b => b.addEventListener('click', () => reel.scrollBy({ left: b.dataset.go * (reel.clientWidth + 16), behavior: 'smooth' })));
     reel.addEventListener('scroll', reelEnds, { passive: true });
 
-    // Suresh's reviews, live from Loan Studio's Google review feed (the same one /reviews uses)
-    async function loadReviews() {
-      const pages = await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n =>
-        fetch('https://www.grade.us/stream/loanstudio/?review_limit=100&include_empty=false&page=' + n).then(r => r.ok ? r.text() : '').catch(() => '')));
-      const found = new Map();
-      for (const page of pages) {
-        const doc = new DOMParser().parseFromString(page, 'text/html');
-        const links = new Map([...doc.querySelectorAll('.review')].filter(r => r.querySelector('.icon-link-google'))
-          .map(r => [r.querySelector('.review-name').textContent.trim(), r.querySelector('.review-link a')?.href]));
-        for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
-          let r; try { r = JSON.parse(s.textContent).review; } catch { continue; }
-          const name = r?.author?.name?.trim();
-          if (links.has(name) && r.reviewRating.ratingValue === 5 && /\bsuresh\b/i.test(r.reviewBody)) found.set(name, { name, text: r.reviewBody.trim(), link: links.get(name) });
-        }
-      }
+    // Suresh's Google reviews. The old live feed (grade.us, also used by /reviews) was shut down, so they're listed here.
+    // Add each as { name: 'First Last', text: 'Review text', link: 'https://www.google.com/maps/...' }. The section stays hidden while this list is empty.
+    const REVIEWS = [];
+    if (REVIEWS.length) {
       const card = document.getElementById('review-card');
-      const list = [...found.values()];
-      if (list.length % 2) list.pop();   // two rows, always the same length
-      list.forEach(r => {
+      REVIEWS.forEach(r => {
         const c = card.content.cloneNode(true);
         c.querySelector('.sk-quote').textContent = '"' + r.text + '"';
         c.querySelector('.sk-initial').textContent = r.name[0].toUpperCase();
-        c.querySelector('.sk-name').textContent = [...new Set(r.name.split(/\s+/))].join(' ');
-        if (/^https:\/\/www\.google\.com\//.test(r.link)) c.querySelector('.sk-link').href = r.link;
+        c.querySelector('.sk-name').textContent = r.name;
+        if (/^https:\/\/www\.google\.com\//.test(r.link || '')) c.querySelector('.sk-link').href = r.link; else c.querySelector('.sk-link').remove();
         reel.append(c);
       });
+      document.getElementById('reviews').hidden = false;
+      // one row when there are only a few
+      if (REVIEWS.length < 6) reel.style.gridTemplateRows = '1fr';
       reelEnds();
     }
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); loadReviews(); } }, { rootMargin: '1500px' }).observe(document.getElementById('reviews'));
 
     // Smooth scroll to form
     document.querySelectorAll('a[href="#contact-form"]').forEach(anchor => {
@@ -1050,15 +1051,6 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       });
     });
 
-    // Call back form in hero 4: sends to the same Netlify form as the main one
-    document.querySelectorAll('.sk-quick').forEach(form => form.addEventListener('submit', e => {
-      e.preventDefault();
-      const btn = form.querySelector('button'), label = btn.textContent;
-      btn.textContent = 'Sending...'; btn.disabled = true;
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-        .then(r => { if (!r.ok) throw 0; form.innerHTML = '<p class="sk-quick-done" role="status"><iconify-icon icon="solar:check-circle-bold" width="22"></iconify-icon>' + form.dataset.done + '</p>'; })
-        .catch(() => { btn.textContent = label; btn.disabled = false; alert("That didn't send. Please call Suresh on 0433 144 207."); });
-    }));
 
     // Form submission
     document.getElementById('netlify-ajax-form').addEventListener('submit', function (e) {

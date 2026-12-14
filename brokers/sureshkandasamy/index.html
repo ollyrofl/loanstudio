@@ -94,7 +94,7 @@
     .sk-strip li { display: flex; align-items: center; gap: .5rem; }
     .sk-strip iconify-icon { color: #cddf5e; }
 
-    /* Teal, with a photo faded in behind (picked on the preview switch) */
+    /* Teal, with a photo faded in behind */
     .sk-hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; opacity: .3; }
     .sk-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, #0F2E2E 25%, rgba(15,46,46,.6) 65%, rgba(15,46,46,.7)), linear-gradient(to top, #0a2424, transparent 30%); }
     .sk-svc-head { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
@@ -302,14 +302,6 @@
       .sk-foot-links { font-size: 1.05rem; }
     }
 
-
-    /* Preview only: switch between the general and construction pages */
-    .sk-switch { position: fixed; z-index: 60; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; align-items: center; padding: .3rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); }
-    .sk-switch[hidden] { display: none; }
-    .sk-switch span { padding: 0 .3rem 0 .5rem; font-size: .75rem; font-weight: 600; color: #7a8a87; }
-    .sk-switch button { padding: .6rem .8rem; border-radius: 99px; font-size: .9rem; font-weight: 600; color: #0f2e2e; white-space: nowrap; cursor: pointer; }
-    .sk-switch button[aria-pressed=true] { background: #0f2e2e; color: #fff; }
-
     @media (max-width: 767px) { .sk-cta-call { display: none !important; } .sk-hero .sk-acts { display: none; } .sk-hero .sk-lead { margin-bottom: 0; } .sk-hero .sk-in { gap: 1.75rem; } }
     @media (max-width: 1023px) { .sk-foot-pic { height: 14rem; margin-top: -.75rem; } }
     /* Motion: sections rise in as you reach them, the hero arrives on load */
@@ -330,7 +322,6 @@
     .sk-rated { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 2.5rem; padding: .6rem 1.2rem; border-radius: 99px; background: rgba(205,223,94,.1); border: 1px solid rgba(205,223,94,.25); color: #fff; font-weight: 600; }
     .sk-form form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f2e2e' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
 
-    /* Preview switch, never shown to the public */
 
     @media (max-width: 639px) {
       .grid-cols-5 { grid-template-columns: minmax(0, 2.1fr) repeat(4, minmax(0, 1fr)); }
@@ -372,7 +363,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
   <!-- Navigation -->
   <!-- Top bar, over every hero -->
   <header class="sk-bar"><div>
-    <a href="/" class="sk-brand"><img src="/images/logo.webp" alt="" width="32" height="32">Loan Studio</a>
+    <a href="https://loanstudio.com.au/" class="sk-brand"><img src="/images/logo.webp" alt="" width="32" height="32">Loan Studio</a>
     <div class="sk-bar-r"><a href="tel:+61433144207" class="sk-call" aria-label="Call Suresh on 0433 144 207"><iconify-icon icon="solar:phone-linear" width="20"></iconify-icon><span>0433 144 207</span></a><a href="#contact-form" class="sk-pill">Talk to Suresh</a></div>
   </div></header>
 
@@ -465,9 +456,10 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
 
           <!-- Form -->
           <div id="form-wrapper">
-            <form class="space-y-5" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" id="netlify-ajax-form">
+            <form class="space-y-5" method="POST" name="suresh-kandasamy" action="/" data-netlify="true" netlify-honeypot="bot-field" id="netlify-ajax-form">
               <input type="hidden" name="form-name" value="suresh-kandasamy">
-              <input type="hidden" name="subject" value="New enquiry for Suresh from loanstudio.com.au">
+              <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <input type="hidden" name="subject" data-remove-prefix value="New enquiry for Suresh from loanstudio.com.au">
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -496,7 +488,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
               </div>
 
               <p class="text-xs text-white/40 font-sans leading-relaxed mb-4">
-                By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance related to your home build. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.
+                By submitting this form, you consent to the collection of your personal information by Loan Studio Pty Ltd for the purpose of contacting you about home finance options and assisting with lending guidance. Your information will be handled in accordance with the privacy policies of Loan Studio and will not be sold to third parties. You may request access to, or correction of, your personal information at any time. By proceeding, you confirm that you have read and understood this statement and agree to the sharing of your details for these purposes.
               </p>
 
               <button type="submit" id="form-submit-btn" class="w-full bg-[#E04E08] hover:bg-[#c54305] text-white font-semibold font-sans rounded-full py-3.5 transition-colors">
@@ -734,7 +726,7 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     </div>
   </section>
   <!-- Reviews -->
-  <section id="reviews" class="bg-[#0a2020] py-24 px-6 md:px-12 relative overflow-hidden">
+  <section id="reviews" hidden class="bg-[#0a2020] py-24 px-6 md:px-12 relative overflow-hidden">
     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#cddf5e]/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="max-w-7xl mx-auto relative z-10 text-center">
       <span class="uppercase text-sm font-bold text-[#cddf5e] tracking-[0.2em] font-sans block mb-4">Customer reviews</span>
@@ -801,33 +793,16 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       <div class="text-center space-y-2 sk-legal">
         <p class="text-white text-xs font-sans">Suresh Kandasamy is a credit representative (422971) of Port Group Pty Ltd ACN 132 877 699 (Australian Credit Licence 389460).</p>
         <p class="text-white text-xs font-sans">Loan Studio Pty Ltd | <strong>ABN</strong> 11 687 530 230 | <strong>Authorised Credit Representative</strong> 570279 of Port Group Pty Ltd | <strong>Australian Credit Licence</strong> 389460</p>
-        <p class="text-white text-xs font-sans">6.09/425 Smith Street, Fitzroy VIC 3065 | <a href="/privacy-policy" class="underline hover:text-[#cddf5e] transition-colors">Privacy Policy</a></p>
+        <p class="text-white text-xs font-sans">6.09/425 Smith Street, Fitzroy VIC 3065 | <a href="https://loanstudio.com.au/privacy-policy/" class="underline hover:text-[#cddf5e] transition-colors">Privacy Policy</a></p>
         <p class="text-white/60 text-xs font-sans">Copyright © 2026 | Loan Studio Group Pty Ltd</p>
       </div>
     </div>
   </footer>
 
-
-  <div class="sk-switch" role="group" aria-label="Preview pages" hidden>
-    <span>Page</span><button type="button" data-page="general">General</button><button type="button" data-page="construction">Construction</button>
-  </div>
-
   <script>
     // Suresh's Instagram, used in the profile and the footer
     const INSTAGRAM = 'https://www.instagram.com/suresh_financebroker/';
     document.querySelectorAll('[data-instagram]').forEach(a => { if (INSTAGRAM) { a.href = INSTAGRAM; a.hidden = false; } });
-
-    // Preview only: the page switch shows off the live site, or on it with ?preview in the address
-    const pageSwitch = document.querySelector('.sk-switch');
-    if (!/(^|\.)loanstudio\.com\.au$/.test(location.hostname) || new URLSearchParams(location.search).has('preview')) {
-      pageSwitch.querySelectorAll('[data-page]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.page === document.body.dataset.page)));
-      pageSwitch.hidden = false;
-      pageSwitch.addEventListener('click', ({ target: b }) => {
-        if (b.dataset.page && b.dataset.page !== document.body.dataset.page) location.href = '/brokers/sureshkandasamy/' + (b.dataset.page === 'construction' ? 'construction/' : '') + location.search;
-      });
-    }
-
-
 
     // Motion: rise in on scroll, and count the big numbers up. Nothing is hidden if this script doesn't run.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -860,35 +835,24 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
     arrows.forEach(b => b.addEventListener('click', () => reel.scrollBy({ left: b.dataset.go * (reel.clientWidth + 16), behavior: 'smooth' })));
     reel.addEventListener('scroll', reelEnds, { passive: true });
 
-    // Suresh's reviews, live from Loan Studio's Google review feed (the same one /reviews uses)
-    async function loadReviews() {
-      const pages = await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n =>
-        fetch('https://www.grade.us/stream/loanstudio/?review_limit=100&include_empty=false&page=' + n).then(r => r.ok ? r.text() : '').catch(() => '')));
-      const found = new Map();
-      for (const page of pages) {
-        const doc = new DOMParser().parseFromString(page, 'text/html');
-        const links = new Map([...doc.querySelectorAll('.review')].filter(r => r.querySelector('.icon-link-google'))
-          .map(r => [r.querySelector('.review-name').textContent.trim(), r.querySelector('.review-link a')?.href]));
-        for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
-          let r; try { r = JSON.parse(s.textContent).review; } catch { continue; }
-          const name = r?.author?.name?.trim();
-          if (links.has(name) && r.reviewRating.ratingValue === 5 && /\bsuresh\b/i.test(r.reviewBody)) found.set(name, { name, text: r.reviewBody.trim(), link: links.get(name) });
-        }
-      }
+    // Suresh's Google reviews. The old live feed (grade.us, also used by /reviews) was shut down, so they're listed here.
+    // Add each as { name: 'First Last', text: 'Review text', link: 'https://www.google.com/maps/...' }. The section stays hidden while this list is empty.
+    const REVIEWS = [];
+    if (REVIEWS.length) {
       const card = document.getElementById('review-card');
-      const list = [...found.values()];
-      if (list.length % 2) list.pop();   // two rows, always the same length
-      list.forEach(r => {
+      REVIEWS.forEach(r => {
         const c = card.content.cloneNode(true);
         c.querySelector('.sk-quote').textContent = '"' + r.text + '"';
         c.querySelector('.sk-initial').textContent = r.name[0].toUpperCase();
-        c.querySelector('.sk-name').textContent = [...new Set(r.name.split(/\s+/))].join(' ');
-        if (/^https:\/\/www\.google\.com\//.test(r.link)) c.querySelector('.sk-link').href = r.link;
+        c.querySelector('.sk-name').textContent = r.name;
+        if (/^https:\/\/www\.google\.com\//.test(r.link || '')) c.querySelector('.sk-link').href = r.link; else c.querySelector('.sk-link').remove();
         reel.append(c);
       });
+      document.getElementById('reviews').hidden = false;
+      // one row when there are only a few
+      if (REVIEWS.length < 6) reel.style.gridTemplateRows = '1fr';
       reelEnds();
     }
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); loadReviews(); } }, { rootMargin: '1500px' }).observe(document.getElementById('reviews'));
 
     // Smooth scroll to form
     document.querySelectorAll('a[href="#contact-form"]').forEach(anchor => {
@@ -901,15 +865,6 @@ src="https://www.facebook.com/tr?id=311203759321700&ev=PageView&noscript=1"
       });
     });
 
-    // Call back form in hero 4: sends to the same Netlify form as the main one
-    document.querySelectorAll('.sk-quick').forEach(form => form.addEventListener('submit', e => {
-      e.preventDefault();
-      const btn = form.querySelector('button'), label = btn.textContent;
-      btn.textContent = 'Sending...'; btn.disabled = true;
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-        .then(r => { if (!r.ok) throw 0; form.innerHTML = '<p class="sk-quick-done" role="status"><iconify-icon icon="solar:check-circle-bold" width="22"></iconify-icon>' + form.dataset.done + '</p>'; })
-        .catch(() => { btn.textContent = label; btn.disabled = false; alert("That didn't send. Please call Suresh on 0433 144 207."); });
-    }));
 
     // Form submission
     document.getElementById('netlify-ajax-form').addEventListener('submit', function (e) {
