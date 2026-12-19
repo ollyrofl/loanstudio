@@ -631,5 +631,18 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
- 
+
+  <url>
+    <loc>https://loanstudio.com.au/blog/what-happens-if-your-builder-goes-over-budget-managing-construction-loan-shortfalls</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://loanstudio.com.au/blog/how-do-mortgage-brokers-compare-home-loans-across-multiple-lenders</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
