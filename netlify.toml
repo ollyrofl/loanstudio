@@ -483,3 +483,9 @@
   from = "/why-your-credit-rating-is-important/"
   to = "/blog/why-your-credit-rating-is-important/"
   status = 301 
+
+[[redirects]]
+  from = "/blog/5/"
+  to = "/blog"
+  status = 301
+  

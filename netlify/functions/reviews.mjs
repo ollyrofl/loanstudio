@@ -1,9 +1,11 @@
-// GET /api/reviews: Loan Studio's Google reviews, straight from the Google Business Profile API.
+// GET /api/reviews: Loan Studio's 5-star Google reviews, from the Business Profile Reviews API (v4.9 as a fallback).
 // Returns the same shape as /reviews-fallback.json: { rating, total, saved, reviews: [{ name, text, date, url }] }.
 // Until the API is set up (see scripts/REVIEWS-API-SETUP.md), or if Google fails, it answers with no reviews
 // (200, cached) and the site shows the saved reviews instead.
 // Netlify environment variables: GBP_CLIENT_ID, GBP_CLIENT_SECRET, GBP_REFRESH_TOKEN
 // (optional: GBP_ACCOUNT, e.g. "accounts/123", and GBP_LOCATION, e.g. "locations/456", to skip the lookup).
+
+import { getStore } from '@netlify/blobs';
 
 const PLACE_ID = 'ChIJ62eNMWlP1moR6lckLVtvUCU';
 const GOOGLE = 'https://www.google.com/maps/place/?q=place_id:' + PLACE_ID;
@@ -19,6 +21,10 @@ const json = (body, status, cacheSeconds) => new Response(JSON.stringify(body), 
   },
 });
 
+// The last good answer from Google, kept so a Google outage doesn't drop the site back to the hand-saved file
+const store = () => getStore('reviews');
+const lastGood = () => store().get('latest', { type: 'json' }).catch(() => null);
+
 async function get(url, token) {
   const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
   if (!r.ok) throw new Error(`${r.status} from ${url.split('?')[0]}: ${(await r.text()).slice(0, 300)}`);
@@ -30,6 +36,43 @@ const clean = text => {
   const t = text.match(/\(Translated by Google\)\s*([\s\S]*?)\s*\(Original\)/) || text.match(/\(Translated by Google\)\s*([\s\S]*)$/);
   return (t ? t[1] : text).trim();
 };
+
+const STARS = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
+const tidy = r => {
+  const name = (r.reviewer?.displayName || '').trim();
+  return {
+    name: name || 'Google user',
+    anonymous: r.reviewer?.isAnonymous || !name || /^a google user$/i.test(name),
+    stars: typeof r.starRating === 'number' ? r.starRating : STARS[r.starRating] || 0,
+    comment: r.comment, createTime: r.createTime,
+  };
+};
+
+// New API: no account in the path, rating comes from the review summary
+async function reviewsV1(location, token) {
+  const base = 'https://businessprofilereviews.googleapis.com/v1alpha/' + location;
+  const summary = await get(base + '/reviewSummary', token);
+  const all = []; let page = '', total = 0;
+  for (let i = 0; i < MAX_PAGES; i++) {
+    const d = await get(`${base}/reviews?pageSize=50&orderBy=updateTime%20desc${page ? '&pageToken=' + page : ''}`, token);
+    total = d.totalSize || total;
+    all.push(...(d.reviews || []).map(tidy));
+    if (!(page = d.nextPageToken)) break;
+  }
+  return { all, rating: summary.averageRating || 0, total: summary.reviewCount || total };
+}
+
+// Older v4.9 methods in the Google My Business API
+async function reviewsV4(account, location, token) {
+  const all = []; let page = '', rating = 0, total = 0;
+  for (let i = 0; i < MAX_PAGES; i++) {
+    const d = await get(`https://mybusiness.googleapis.com/v4/${account}/${location}/reviews?pageSize=50&orderBy=updateTime%20desc${page ? '&pageToken=' + page : ''}`, token);
+    rating = d.averageRating || rating; total = d.totalReviewCount || total;
+    all.push(...(d.reviews || []).map(tidy));
+    if (!(page = d.nextPageToken)) break;
+  }
+  return { all, rating, total };
+}
 
 export default async () => {
   const { GBP_CLIENT_ID: id, GBP_CLIENT_SECRET: secret, GBP_REFRESH_TOKEN: refresh } = process.env;
@@ -56,22 +99,26 @@ export default async () => {
       if (!location) throw new Error('No profile with place ID ' + PLACE_ID + ' in accounts: ' + accounts.map(a => a.name).join(', '));
     }
 
-    const all = []; let page = '', rating = 0, total = 0;
-    for (let i = 0; i < MAX_PAGES; i++) {
-      const d = await get(`https://mybusiness.googleapis.com/v4/${account}/${location}/reviews?pageSize=50&orderBy=updateTime%20desc${page ? '&pageToken=' + page : ''}`, token);
-      rating = d.averageRating || rating; total = d.totalReviewCount || total;
-      all.push(...(d.reviews || []));
-      if (!(page = d.nextPageToken)) break;
-    }
+    // Business Profile Reviews API (v1alpha), the newer standalone reviews API. If it isn't enabled or
+    // approved for this project, fall back to the older v4.9 reviews methods in the Google My Business API.
+    let list;
+    try { list = await reviewsV1(location, token); }
+    catch (e) { console.warn('reviews: v1alpha failed, trying v4.9:', e.message); list = await reviewsV4(account, location, token); }
+    const { all, rating, total } = list;
     const reviews = all
-      .filter(r => r.starRating === 'FIVE' && r.comment && !r.reviewer?.isAnonymous)
-      .map(r => ({ name: (r.reviewer?.displayName || 'Google user').trim(), text: clean(r.comment), date: (r.createTime || '').slice(0, 10), url: GOOGLE }))
+      .filter(r => r.stars === 5 && r.comment && !r.anonymous)
+      .map(r => ({ name: r.name, text: clean(r.comment), date: (r.createTime || '').slice(0, 10), url: GOOGLE }))
       .filter(r => r.text);
     if (!reviews.length) throw new Error('No reviews came back');
     console.log(`reviews: ${reviews.length} from ${account}/${location}`);   // set these as GBP_ACCOUNT / GBP_LOCATION to skip the lookup
-    return json({ rating: Math.round(rating * 10) / 10, total, saved: new Date().toISOString().slice(0, 10), source: 'google', reviews }, 200, 21600);
+    const body = { rating: Math.round(rating * 10) / 10, total, saved: new Date().toISOString().slice(0, 10), source: 'google', reviews };
+    await store().setJSON('latest', body).catch(e => console.error('reviews: could not save copy:', e.message));
+    return json(body, 200, 21600);
   } catch (e) {
     console.error('reviews:', e.message);
+    // Serve the last good copy (try again in 15 minutes); only if there's none does the site use the hand-saved file
+    const last = await lastGood();
+    if (last?.reviews?.length) return json({ ...last, source: 'saved' }, 200, 900);
     return json({ status: 'Google reviews unavailable', reviews: [] }, 200, 300);
   }
 };
