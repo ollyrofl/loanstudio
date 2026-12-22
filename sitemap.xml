@@ -645,4 +645,18 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+
+  <url>
+    <loc>https://loanstudio.com.au/blog/home-loans-for-nurses-working-multiple-jobs-how-lenders-assess-your-income</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://loanstudio.com.au/blog/is-it-worth-refinancing-your-construction-loan-after-completion</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
